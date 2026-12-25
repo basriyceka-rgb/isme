@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISME GAMES</title>
+<meta name="claude:search" content="เว็บ ISME GAMES ของอิสมี มีโปรไฟล์ส่วนตัว กระเป๋าคอยน์สมมุติ และช่องแลกโค้ดรับคอยน์ ธีมเกมสีสันสดใส">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Mali,sans-serif;background:linear-gradient(160deg,#2a0b55,#5b1a8c 50%,#b0307f);min-height:100vh;color:#fff;padding:20px 14px 40px}
+main{max-width:520px;margin:auto;display:grid;gap:18px}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;padding:11px 16px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+body{background:linear-gradient(#69b7f7,#bfe6ff 55%,#d9f7df) fixed;color:#10203a;padding:14px 12px 160px}
+main{max-width:420px;gap:12px}
+.badge,.card,.gold,.tag,.logo{border:3px solid #10203a;box-shadow:3px 4px 0 #10203a}
+header{text-align:center;display:grid;justify-items:center;gap:8px}
+.logo{background:linear-gradient(150deg,#1faa59,#1778c9);color:#fff;border-radius:20px;padding:8px 22px;font-size:1.5rem;font-weight:700}
+header p{font-weight:700;font-size:.9rem}
+.nav{display:flex;gap:10px}.nav button{flex:1}
+button{padding:8px 12px;border-radius:12px}
+.gold{background:#43c463;color:#10203a}.gold[aria-pressed=true]{background:#ffd43b}
+.card{background:#fff;border-radius:18px;padding:12px;display:grid;gap:8px}.card[hidden]{display:none}
+h2{font-size:1rem;text-align:center}small{font-size:.72rem;text-align:center}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tag{background:#e3f8e6;color:#10203a;padding:5px 2px;font-size:.72rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+input,select{width:100%;min-width:0;border:3px solid #10203a;background:#f1fbff;color:#10203a;border-radius:12px;padding:8px;font:inherit}
+#code{text-transform:uppercase;text-align:center;letter-spacing:3px}
+button:disabled{opacity:.5}
+</style>
+<section id="home">
+<div class="hero">
+<svg viewBox="0 0 200 150" aria-hidden="true"><circle cx="100" cy="75" r="68" fill="#bfe6ff" stroke="#10203a" stroke-width="5"/><path d="M40 108q60-32 120 0-25 36-60 35t-60-35z" fill="#3fbf63" stroke="#10203a" stroke-width="4"/><path d="M95 70h10v45H95z" fill="#8a5a33" stroke="#10203a" stroke-width="3"/><path d="M75 82a20 20 0 0 1-3-38 30 30 0 0 1 56 0 20 20 0 0 1-3 38z" fill="#2fae55" stroke="#10203a" stroke-width="4"/><path d="M82 8l8 12 10-17 10 17 8-12-3 24H85z" fill="#ffd43b" stroke="#10203a" stroke-width="3" stroke-linejoin="round"/></svg>
+<div class="ribbon">ISME GAMES</div>
+</div>
+<h1>ยินดีต้อนรับสู่<br>เว็บทางการของอิสมี!</h1>
+<div class="stats"><div><b id="hn">–</b>ชื่อของฉัน</div><div><b id="total">0</b>คอยน์ของฉัน</div></div>
+<button class="big gold" data-p="mem">👛 กระเป๋าตังค์ของฉัน<span>ยอดเงิน ประวัติ และชื่อ</span></button>
+<button class="big blue" data-p="cod">🎁 กรอกโค้ด<span>แลกรับคอยน์</span></button>
+<button class="big gold" data-p="out">💸 ถอนเงิน<span>ขั้นต่ำ 5 บาท (5,000 คอยน์)</span></button>
+<button class="blue" data-p="adm">⚙️ แอดมิน</button>
+</section>
+<button class="gold" id="back" data-p="home" hidden>‹ หน้าแรก</button>
+<small id="status"></small>
+<section class="card" id="mem" hidden><h2>👛 กระเป๋าตังค์ของฉัน</h2>
+<div class="wallet"><div class="top"><div class="chip"></div><span>ISME WALLET 🌳</span></div><div class="coins">🪙 <span id="wc">0</span></div><small>คอยน์</small><div class="row2"><b id="wn"></b><span id="wb"></span></div></div>
+<div class="acts"><button class="gold" data-p="cod">🎁 กรอกโค้ด</button><button class="blue" data-p="out">💸 ถอนเงิน</button></div>
+<h2>📒 ประวัติรับ-ถอน</h2><div id="hs"></div>
+<input id="nm" maxlength="20" aria-label="ชื่อสมาชิก" placeholder="กรอกชื่อสมาชิก">
+<button class="gold" id="sv" disabled>💾 บันทึกชื่อ</button>
+<small>ชื่อและยอดคอยน์จะส่งให้เจ้าของเว็บทาง Discord</small></section>
+<section class="card" id="cod" hidden><h2>🎁 กรอกโค้ดรับคอยน์</h2>
+<input id="code" placeholder="กรอกโค้ดที่นี่" aria-label="โค้ด" autocomplete="off">
+<button class="gold" id="go" disabled>แลกโค้ด!</button>
+<small>1,000 คอยน์ = 1 บาท<br>โอกาสวงล้อ: 100 (24%) · 200 (20%) · 300 (16%) · 400 (12%) · 500 (9%) · 600 (7%) · 700 (5%) · 800 (3%) · 900 (2%) · 1,000 (1.5%) · 1,500 (0.5%)</small></section>
+<section class="card" id="out" hidden><h2>💸 ถอนเงิน</h2>
+<small id="bal"></small>
+<input id="amt" type="number" min="5" step="1" value="5" inputmode="numeric" aria-label="จำนวนเงินที่ถอน (บาท)">
+<select id="way" aria-label="ช่องทางรับเงิน"><option value="TrueMoney">TrueMoney</option><option value="เงินสด">เงินสด</option></select>
+<input id="ph" type="tel" maxlength="12" inputmode="numeric" placeholder="เบอร์ TrueMoney 10 หลัก" aria-label="เบอร์ TrueMoney">
+<button class="gold" id="wd" disabled>กดถอน</button>
+<button class="blue" id="last">🧾 ดูใบเสร็จล่าสุด</button>
+<small>1,000 คอยน์ = 1 บาท · ขั้นต่ำ 5,000 คอยน์<br>คำขอถอนและเบอร์ทรูจะส่งให้เจ้าของเว็บทาง Discord<br>ไม่ต้องใส่รหัสผ่านหรือ OTP</small></section>
+<section class="card" id="adm" hidden><h2>⚙️ แอดมิน</h2>
+<div id="alogin"><input id="ap" type="password" placeholder="รหัสแอดมิน" aria-label="รหัสแอดมิน"><button class="gold" id="ain">เข้าระบบ</button></div>
+<div id="apanel" hidden>
+<label>กำหนดโค้ด<input id="ac" maxlength="20" placeholder="ไทยหรืออังกฤษก็ได้"></label>
+<label>กำหนดรางวัล<select id="rw"><option value="c">🪙 คอยน์</option><option value="w">🎡 วงล้อ</option></select></label>
+<input id="av" type="number" min="1" value="1000" aria-label="จำนวนคอยน์" placeholder="จำนวนคอยน์">
+<label>หมดอายุ วันและเวลา (ไม่ใส่ก็ได้)<input id="au" type="datetime-local"></label>
+<button class="gold" id="as">✨ สร้างโค้ด</button>
+<h2>📋 โค้ดทั้งหมด</h2><div id="al"></div></div><small id="am"></small></section>
+</main>
+<style>
+#home{display:grid;gap:12px;text-align:center}#home[hidden],#back[hidden]{display:none}
+.hero{display:grid;justify-items:center}.hero svg{width:min(230px,65vw)}
+.ribbon{margin-top:-14px;position:relative;background:linear-gradient(150deg,#1faa59,#1778c9);color:#fff;border:4px solid #10203a;box-shadow:4px 5px 0 #10203a;border-radius:16px;padding:4px 26px;font-size:1.8rem;font-weight:700}
+h1{font-size:1.35rem;line-height:1.6;color:#fff;-webkit-text-stroke:5px #10203a;paint-order:stroke fill}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats div{background:#fff;border:3px solid #10203a;border-radius:14px;box-shadow:3px 4px 0 #10203a;font-size:.8rem;padding:6px}.stats b{display:block;font-size:1.4rem;color:#14813d}
+.big{font-size:1.15rem;padding:12px}.big span{display:block;font-size:.75rem;font-weight:500}
+.blue{background:#5cc3ff;color:#10203a;border:3px solid #10203a;box-shadow:3px 4px 0 #10203a}
+#back{justify-self:start}
+#grid{display:grid;grid-template-columns:1fr;gap:8px}
+.tag{display:flex;align-items:center;gap:10px;font-size:.95rem;padding:9px 10px;text-align:left}
+.tag i{font-style:normal;flex:none;width:34px;height:34px;border-radius:10px;background:#10203a;color:#fff;display:grid;place-content:center;font-size:.85rem}
+.tag span{flex:1;overflow:hidden;text-overflow:ellipsis}.tag em{font-style:normal;font-size:.8rem;color:#14813d;flex:none}
+.wallet{text-align:left;color:#fff;border-radius:20px;padding:16px;background:linear-gradient(135deg,#0b132b,#12664f 55%,#1778c9);box-shadow:0 10px 20px #0007,inset 0 0 0 2px #ffd43b;position:relative;overflow:hidden;display:grid;gap:6px}
+.wallet[hidden]{display:none}
+.wallet::after{content:'';position:absolute;inset:-60% auto -60% -40%;width:30%;background:#ffffff33;transform:rotate(25deg);animation:shine 2.4s ease-in-out infinite}
+@keyframes shine{60%,100%{left:140%}}
+.chip{width:40px;height:28px;border-radius:6px;background:linear-gradient(135deg,#fff3b0,#d9a404)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;letter-spacing:2px}
+.coins{font-size:2.3rem;font-weight:700;color:#ffd43b;text-shadow:0 0 14px #ffb703;line-height:1.3}
+.wallet .row2{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}
+.ov{overflow:auto}
+</style>
+<style>#hn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stats div{min-width:0}#wh b{display:block;font-size:2rem;line-height:.7;color:#e63946;position:relative;z-index:1}#wc2{width:100%;display:block;border-radius:50%;pointer-events:none}.box button:disabled{opacity:.4}#rc{display:grid;gap:8px}#rc[hidden]{display:none}#ri{width:100%;border:1px solid #ccc;box-shadow:0 4px 12px #0003}</style>
+<style>.sky{position:fixed;inset:0;z-index:-1;pointer-events:none}.cloud{position:absolute;width:90px}.star{position:absolute;color:#fff}.ground{position:fixed;left:0;bottom:0;width:100%;height:140px;z-index:-1;pointer-events:none}</style>
+<div class="sky" aria-hidden="true">
+<svg width="0" height="0"><symbol id="cl" viewBox="0 0 130 74"><path d="M22 70a20 20 0 0 1 2-40 30 30 0 0 1 56-8 24 24 0 0 1 28 14 17 17 0 0 1-2 34z" fill="#fff" stroke="#10203a" stroke-width="3.5"/></symbol>
+<symbol id="tr" viewBox="0 0 80 120"><path d="M34 70h12v48H34z" fill="#8a5a33" stroke="#10203a" stroke-width="3"/><path d="M20 80a20 20 0 0 1-6-38 27 27 0 0 1 52 0 20 20 0 0 1-6 38z" fill="#2fae55" stroke="#10203a" stroke-width="3"/><circle cx="30" cy="40" r="8" fill="#6fd47f"/></symbol></svg>
+<svg class="cloud" style="top:12%;left:4%" viewBox="0 0 130 74"><use href="#cl"/></svg>
+<svg class="cloud" style="top:30%;right:8%;animation-delay:-4s" viewBox="0 0 130 74"><use href="#cl"/></svg>
+<svg class="cloud" style="top:66%;left:18%;animation-delay:-7s" viewBox="0 0 130 74"><use href="#cl"/></svg>
+<span class="star" style="top:8%;right:20%">✦</span><span class="star" style="top:45%;left:5%">✦</span><span class="star" style="top:60%;right:6%">✦</span>
+</div>
+<svg class="ground" aria-hidden="true" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice"><path d="M0 100Q100 60 200 100T400 95V150H0z" fill="#7ed67a" stroke="#10203a" stroke-width="3"/>
+<use href="#tr" x="4" y="15" width="70" height="105"/><use href="#tr" x="60" y="52" width="50" height="75"/><use href="#tr" x="290" y="50" width="50" height="75"/><use href="#tr" x="326" y="10" width="72" height="108"/>
+<path d="M0 128Q120 105 240 130T400 122V150H0z" fill="#3fbf63" stroke="#10203a" stroke-width="3"/></svg>
+<style>
+.ov{align-content:safe center;position:fixed;inset:0;background:#12002acc;display:grid;justify-items:center;padding:20px;z-index:2}.ov[hidden]{display:none}
+.box{width:min(340px,100%);background:#fff;color:#3b1466;border-radius:28px;padding:26px 20px;text-align:center;display:grid;gap:10px;border:6px solid var(--c,#ffd43b);animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+#ed{display:grid;gap:8px}#ed[hidden]{display:none}.box .i{font-size:4rem}.box h3{font-size:1.7rem}.box button{background:#3b1466;color:#fff}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.cf{position:fixed;top:-30px;font-size:1.6rem;z-index:3;pointer-events:none;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true"><div class="box" id="box"><div class="i" id="i"></div><h3 id="t"></h3><p id="d"></p><div id="wh" hidden><b aria-hidden="true">▼</b><canvas id="wc2" width="600" height="600" aria-label="วงล้อรางวัล"></canvas></div><div id="rc" hidden><img id="ri" alt="ใบเสร็จการถอนในเกม"><button id="dl">⬇️ บันทึกลงเครื่อง</button><small id="dm">หรือกดค้างที่รูปเพื่อบันทึก</small></div><button id="ok">ตกลง</button></div></div>
+
+<script>
+// ใส่ลิงก์ Discord Webhook ของเจ้าของเว็บในเครื่องหมาย '' บรรทัดล่าง
+const DISCORD_WEBHOOK='https://discord.com/api/webhooks/1585969900571205634/1vVAn5hZOHlcEb8Yx4dPbAFfurRI1BF8cXzxlybD8gorVcvcd9LhNsWzusTqZZH-g5Qt';
+// รหัสแอดมิน และคำลับสำหรับสร้างโค้ด (เปลี่ยนคำลับ = โค้ดที่สร้างไว้ใช้ไม่ได้ทั้งหมด)
+const ADMIN_PASS='B123',SECRET='isme-cheereen-2026';
+const CODES={CHEEREEN:{wheel:true},ISME1000:{coins:1000},ISME:{expired:true},'บัสรี':{expired:true},ISMEOLD:{expired:true}};
+// [คอยน์, โอกาสออกเป็น %]
+const PRIZES=[[100,24],[200,20],[300,16],[400,12],[500,9],[600,7],[700,5],[800,3],[900,2],[1000,1.5],[1500,0.5]];
+const $=id=>document.getElementById(id);
+let me={n:'',c:0,used:[],w:[]},ready=false;const KEY='isme-profile';
+const name=()=>me.n,baht=c=>(c/1000).toLocaleString('th-TH',{maximumFractionDigits:3});
+function render(){$('hn').textContent=me.n||'–';$('total').textContent=$('wc').textContent=me.c.toLocaleString();$('wn').textContent=me.n||'ยังไม่ได้ตั้งชื่อ';$('wb').textContent='= '+baht(me.c)+' บาท';bal();hist();$('go').disabled=$('wd').disabled=$('sv').disabled=!ready}
+const hooked=()=>/^https:\/\/(ptb\.|canary\.)?discord(app)?\.com\/api\/webhooks\//.test(DISCORD_WEBHOOK);
+function uid(){if(!me.id)put({...me,id:'M-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase()});return me.id}
+const msg=(title,extra='')=>`**${title}**\nสมาชิก: ${me.n} (${uid()})\nยอดรวม: ${me.c.toLocaleString()} คอยน์ = ${baht(me.c)} บาท${extra}\nเวลา: ${new Date().toLocaleString('th-TH')}`;
+let why='';
+async function send(content){if(!hooked()){why='หน้านี้ยังไม่มีลิงก์ Webhook ให้เปิดจากลิงก์ GitHub';return false}
+ const a=new AbortController(),t=setTimeout(()=>a.abort(),10000),f=new FormData();f.append('payload_json',JSON.stringify({content,allowed_mentions:{parse:[]}}));
+ try{const r=await fetch(DISCORD_WEBHOOK,{method:'POST',body:f,signal:a.signal});if(r.ok)return true;
+  why=r.status===401||r.status===404?'Webhook ถูกลบหรือลิงก์ผิด ('+r.status+') ให้สร้างใหม่':r.status===429?'ส่งถี่เกินไป รอสักครู่':'Discord ตอบกลับ '+r.status;return false}
+ catch(e){why='ต่อ Discord ไม่ได้ เช็กเน็ต หรือเปิดด้วย Chrome / Safari';return false}finally{clearTimeout(t)}}
+const readQ=()=>{try{return JSON.parse(localStorage.getItem('isme-outbox'))||[]}catch(e){return[]}};
+const saveQ=q=>{try{localStorage.setItem('isme-outbox',JSON.stringify(q.slice(-30)))}catch(e){}};
+let busy=false;
+async function flush(){if(busy)return;busy=true;let q;while((q=readQ()).length){if(!await send(q[0]))break;saveQ(readQ().slice(1))}busy=false;$('status').textContent=readQ().length?'⚠️ ส่ง Discord ไม่ได้: '+why+' (แตะเพื่อลองใหม่)':'✅ แจ้งเข้า Discord แล้ว'}
+function report(title,extra){saveQ([...readQ(),msg(title,extra)]);flush()}
+function hist(){const box=$('hs');box.textContent='';const l=[...(me.h||[])].reverse();
+ if(!l.length){box.textContent='ยังไม่มีรายการ ลองกรอกโค้ดดูสิ 🎁';return}
+ for(const e of l){const d=document.createElement('div'),i=document.createElement('i'),x=document.createElement('span'),y=document.createElement('b'),sm=document.createElement('small');
+  i.textContent=e.v>0?'🎁':'💸';x.textContent=String(e.t);sm.textContent=new Date(e.at).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'});x.append(sm);
+  y.textContent=(e.v>0?'+':'')+Number(e.v).toLocaleString();y.className=e.v>0?'in':'out';d.append(i,x,y);box.append(d)}}
+function popup(icon,title,text,color){$('wh').hidden=true;$('ok').disabled=false;$('i').hidden=false;$('d').hidden=false;$('rc').hidden=true;$('i').textContent=icon;$('t').textContent=title;$('d').textContent=text;$('box').style.setProperty('--c',color);$('ov').hidden=false}
+async function put(m){me=m;render();try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){$('status').textContent='เครื่องนี้บันทึกไม่ได้ ปิดหน้าแล้วข้อมูลจะหาย'}}
+const fail=()=>popup('⚠️','บันทึกไม่สำเร็จ','ลองใหม่อีกครั้ง ถ้ายังไม่ได้ ให้เจ้าของเว็บเช็กสิทธิ์การใช้งาน','#fb7185');
+function show(p){for(const q of ['home','mem','cod','out','adm'])$(q).hidden=q!==p;$('back').hidden=p==='home';scrollTo(0,0)}
+const needName=()=>{if(me.n)return false;show('mem');popup('✏️','ตั้งชื่อก่อนน้าา','กรอกชื่อสมาชิกแล้วกดบันทึก','#60a5fa');return true};
+$('sv').onclick=async()=>{const n=$('nm').value.trim();if(!n)return popup('✏️','ยังไม่ได้กรอกชื่อ','พิมพ์ชื่อก่อนน้าา','#60a5fa');$('sv').disabled=true;const old=me.n;try{await put({...me,n});if(n!==old)report(old?'เปลี่ยนชื่อ':'สมาชิกใหม่',old?'\nชื่อเดิม: '+old:'');popup('✅','บันทึกแล้ว!',n,'#43c463')}catch(e){fail()}$('sv').disabled=false};
+$('go').onclick=async()=>{
+ const k=$('code').value.trim().toUpperCase();let x=Object.hasOwn(CODES,k)&&CODES[k];
+ if(!k)return popup('✏️','ยังไม่ได้กรอกโค้ด','พิมพ์โค้ดก่อนน้าา','#60a5fa');
+ if(!x)x=readCode(k);
+ if(!x)return popup('❓','ไม่พบโค้ดนี้','ลองเช็กตัวสะกดอีกครั้ง','#60a5fa');
+ if(x.expired)return popup('⏰','โค้ดหมดอายุแล้ว','โค้ดนี้ใช้ไม่ได้แล้วน้าา','#9ca3af');
+ if(me.used.includes(k))return popup('🔒','โค้ดแลกไปแล้ว','คุณแลกโค้ดนี้ไปแล้ว','#fb7185');
+ if(needName())return;
+ $('go').disabled=true;
+ if(x.wheel)return spin(k);
+ await put({...me,c:me.c+x.coins,used:[...me.used,k],h:[...(me.h||[]),{t:'โค้ด '+k,v:x.coins,at:Date.now()}].slice(-20)});$('code').value='';report('แลกโค้ด '+k,'\nได้รับ: '+x.coins.toLocaleString()+' คอยน์');
+ popup('🏆','โค้ดสำเร็จ!!',me.n+' ได้รับ '+x.coins.toLocaleString()+' คอยน์ 🎉','#22c55e');$('go').disabled=false;
+};
+function pick(){let r=crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*100;for(let i=0;i<PRIZES.length;i++){r-=PRIZES[i][1];if(r<0)return i}return 0}
+function wheel(){const c=$('wc2'),g=c.getContext('2d'),n=PRIZES.length,a=2*Math.PI/n,col=['#ff5d8f','#ff9f1c','#ffd43b','#8ac926','#2ec4b6','#1982c4','#6a4c93','#c74bd6','#f06595','#15aabf','#e63946'];
+ g.clearRect(0,0,600,600);g.save();g.translate(300,300);
+ PRIZES.forEach(([v],i)=>{const s=-Math.PI/2+i*a;g.beginPath();g.moveTo(0,0);g.arc(0,0,280,s,s+a);g.closePath();g.fillStyle=col[i];g.fill();g.lineWidth=5;g.strokeStyle='#fff';g.stroke();
+  g.save();g.rotate(s+a/2);g.fillStyle='#fff';g.strokeStyle='#10203a';g.lineWidth=7;g.font='700 40px Mali, sans-serif';g.textAlign='right';g.textBaseline='middle';g.strokeText(v.toLocaleString(),255,0);g.fillText(v.toLocaleString(),255,0);g.restore()});
+ g.beginPath();g.arc(0,0,286,0,7);g.lineWidth=18;g.strokeStyle='#10203a';g.stroke();
+ for(let i=0;i<18;i++){g.beginPath();g.arc(Math.cos(i*Math.PI/9)*286,Math.sin(i*Math.PI/9)*286,6,0,7);g.fillStyle=i%2?'#fff':'#ffd43b';g.fill()}
+ g.beginPath();g.arc(0,0,52,0,7);g.fillStyle='#ffd43b';g.fill();g.lineWidth=8;g.stroke();g.fillStyle='#10203a';g.font='700 30px Mali, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('ISME',0,2);g.restore()}
+async function spin(k){
+ const i=pick(),v=PRIZES[i][0];
+ // บันทึกผลก่อนหมุน ปิดหน้ากลางคันก็ไม่เสียรางวัล
+ await put({...me,c:me.c+v,used:[...me.used,k],h:[...(me.h||[]),{t:'โค้ด '+k,v,at:Date.now()}].slice(-20)});$('code').value='';report('หมุนวงล้อ (โค้ด '+k+')','\nได้รับ: '+v.toLocaleString()+' คอยน์');
+ popup('🎡','โค้ดนี้มีวงล้อ!','กำลังหมุน…','#ffd43b');$('i').hidden=true;$('wh').hidden=false;$('ok').disabled=true;wheel();
+ const c=$('wc2'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;c.style.transition='none';c.style.transform='rotate(0deg)';c.getBoundingClientRect();
+ const deg=360*6-(i+.5)*360/PRIZES.length;c.style.transition=calm?'none':'transform 4.5s cubic-bezier(.15,.7,.1,1)';c.style.transform='rotate('+deg+'deg)';
+ setTimeout(()=>{$('t').textContent='ได้ '+v.toLocaleString()+' คอยน์!';$('d').textContent=me.n+' ได้รับ ฿'+baht(v)+' 🎉 · '+(readQ().length?'ยังแจ้ง Discord ไม่ได้':'แจ้ง Discord แล้ว');$('ok').disabled=false;$('go').disabled=false;
+  for(let j=0;j<40;j++){const f=document.createElement('div');f.className='cf';f.textContent=['🪙','🎉','⭐','🌿'][j%4];f.style.left=Math.random()*95+'vw';f.style.animationDelay=Math.random()+'s';document.body.append(f);setTimeout(()=>f.remove(),3800)}},calm?200:4700);
+}
+function bal(){const m=me;$('bal').textContent='ยอดคงเหลือ 🪙 '+m.c.toLocaleString()+' คอยน์ = '+baht(m.c)+' บาท'}
+let slip=null;
+function draw(r){
+ const W=720,H=1040,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const F=(z,w=500)=>g.font=w+' '+z+'px Mali, sans-serif';
+ const text=(t,x,y,al='center')=>{g.textAlign=al;g.fillText(t,x,y)};
+ const line=y=>{g.setLineDash([10,8]);g.beginPath();g.moveTo(48,y);g.lineTo(W-48,y);g.stroke();g.setLineDash([])};
+ g.fillStyle='#fffdf7';g.fillRect(0,0,W,H);
+ g.fillStyle='#e7e2d6';for(let x=0;x<=W;x+=36){for(const y of [0,H]){g.beginPath();g.arc(x,y,13,0,7);g.fill()}}
+ g.fillStyle=g.strokeStyle='#1d1d1d';g.lineWidth=2;
+ F(52,700);text('🌳 ISME GAMES',W/2,100);F(28);text('ใบเสร็จการถอนคอยน์ (ในเกม)',W/2,150);line(185);
+ let y=240;F(28);
+ for(const [a,b] of [['เลขที่',r.id],['วันเวลา',new Date(r.at).toLocaleString('th-TH')],['สมาชิก',name()],['ช่องทาง',r.way||'-'],['ใช้คอยน์',Number(r.coins).toLocaleString()],['คงเหลือ',Number(r.left).toLocaleString()+' คอยน์']]){text(a,48,y,'left');g.textAlign='right';g.fillText(b,W-48,y,440);y+=58}
+ line(y-15);F(30);text('ยอดถอน',48,y+55,'left');F(64,700);text(baht(r.coins)+' บาท',W-48,y+68,'right');line(y+105);
+ let x=90;for(let j=0;x<W-90;j++){const w=2+(r.id.charCodeAt(j%r.id.length)*(j+3))%7;g.fillRect(x,y+140,w,80);x+=w+5}
+ F(24);text(r.id,W/2,y+255);
+ F(30,700);text('ขอบคุณที่เล่นกับเรา 💚',W/2,y+315);
+ g.fillStyle='#b42318';F(26,700);text('ใบเสร็จในเกม · ไม่ใช่สลิปธนาคาร',W/2,H-85);text('ไม่ใช่หลักฐานการโอนเงินจริง',W/2,H-45);
+ return c;
+}
+async function receipt(r){popup('🧾','ใบเสร็จการถอน','','#43c463');$('d').hidden=true;$('i').hidden=true;$('rc').hidden=false;$('ri').removeAttribute('src');$('dl').disabled=true;$('dm').textContent='กำลังสร้างใบเสร็จ…';
+ await Promise.race([Promise.all([document.fonts.load('500 28px Mali','ก'),document.fonts.load('700 28px Mali','ก')]),new Promise(f=>setTimeout(f,2000))]).catch(()=>{});
+ const c=draw(r);$('ri').src=c.toDataURL('image/png');
+ c.toBlob(b=>{slip={blob:b,file:r.id+'.png'};$('dl').disabled=false;$('dm').textContent='หรือกดค้างที่รูปเพื่อบันทึก'},'image/png')}
+let dlApi=null;window.claude?.use?.('downloads').then(d=>dlApi=d);
+$('dl').onclick=async()=>{
+ if(!slip)return;
+ const help='กดค้างที่รูปแล้วเลือกบันทึก หรือถ่ายภาพหน้าจอ';
+ try{
+  if(dlApi){const r=await dlApi.save({filename:slip.file,data:slip.blob});$('dm').textContent=r.status==='saved'?'บันทึกแล้ว ดูในรูปภาพหรือโฟลเดอร์ดาวน์โหลด':help;return}
+  const file=new File([slip.blob],slip.file,{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});$('dm').textContent='ถ้ายังไม่ได้รูป '+help;return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(slip.blob);a.download=slip.file;document.body.append(a);a.click();a.remove();
+  $('dm').textContent='ถ้าไม่เจอรูป '+help;
+ }catch(e){$('dm').textContent='ยังไม่ได้บันทึก ('+(e.code||e.name||'error')+') '+help}
+};
+$('last').onclick=()=>{const r=me.w.at(-1);r?receipt(r):popup('🧾','ยังไม่มีใบเสร็จ','คุณยังไม่เคยถอน','#60a5fa')};
+$('way').onchange=()=>$('ph').hidden=$('way').value!=='TrueMoney';
+$('wd').onclick=async()=>{
+ if(!ready||needName())return;
+ const b=Number($('amt').value),coins=b*1000,way=$('way').value,tm=way==='TrueMoney',ph=$('ph').value.replace(/[\s-]/g,'');
+ if(!Number.isInteger(b)||b<5)return popup('✋','ถอนไม่ได้','ใส่จำนวนเต็ม ขั้นต่ำ 5 บาท (5,000 คอยน์)','#60a5fa');
+ if(me.c<coins)return popup('😢','คอยน์ไม่พอ','ต้องมี '+coins.toLocaleString()+' คอยน์ ตอนนี้มี '+me.c.toLocaleString(),'#fb7185');
+ if(tm&&!/^0\d{9}$/.test(ph))return popup('📱','เบอร์ไม่ถูกต้อง','ใส่เบอร์ TrueMoney 10 หลัก','#60a5fa');
+ if(!hooked())return popup('⚙️','ยังถอนไม่ได้','หน้านี้ยังไม่มีลิงก์ Webhook ให้เปิดจากลิงก์ GitHub คอยน์ยังอยู่ครบ','#9ca3af');
+ $('wd').disabled=true;
+ const r={id:'ISME-'+Date.now().toString(36).toUpperCase(),at:Date.now(),coins,left:me.c-coins,way};
+ const text=`**💸 ขอถอนเงิน ${r.id}**\nสมาชิก: ${me.n} (${uid()})\nยอดถอน: ${baht(coins)} บาท\nช่องทาง: ${way}${tm?'\nเบอร์ทรู: '+ph:''}\nคงเหลือ: ${r.left.toLocaleString()} คอยน์\nเวลา: ${new Date().toLocaleString('th-TH')}`;
+ if(await send(text)){await put({...me,c:me.c-coins,w:[...me.w,r].slice(-20),h:[...(me.h||[]),{t:'ถอน '+way,v:-coins,at:r.at}].slice(-20)});$('ph').value='';receipt(r);flush()}
+ else popup('⚠️','ส่งไม่สำเร็จ','ยังไม่ได้หักคอยน์ · '+why,'#fb7185');
+ $('wd').disabled=false;
+};
+function sign(t){let h=2166136261;for(const ch of SECRET+'|'+t){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(6,'0').slice(-5)}
+// รูปแบบโค้ด: ชื่อ-รางวัล(0=วงล้อ)-เวลาหมดอายุ(0=ไม่หมด)-ตัวตรวจสอบ
+const T0=Date.UTC(2026,0,1),norm=t=>t.trim().normalize('NFC').toUpperCase();
+function readCode(k){const m=k.normalize('NFC').match(/^(.+)-([0-9A-Z]+)-([0-9A-Z]+)-([0-9A-Z]{5})$/);
+ if(!m||sign(m[1]+'|'+m[2]+'|'+m[3])!==m[4])return false;
+ const c=parseInt(m[2],36),until=m[3]==='0'?0:T0+parseInt(m[3],36)*60000;
+ return{wheel:c===0,coins:c,until,expired:until>0&&Date.now()>=until}}
+const readC=()=>{try{return JSON.parse(localStorage.getItem('isme-codes'))||[]}catch(e){return[]}};
+const saveC=l=>{try{localStorage.setItem('isme-codes',JSON.stringify(l))}catch(e){$('am').textContent='⚠️ เครื่องนี้บันทึกรายการไม่ได้ คัดลอกโค้ดเก็บไว้'}};
+async function copy(t){try{await navigator.clipboard.writeText(t);$('am').textContent='คัดลอกแล้ว ✅'}catch(e){$('am').textContent='กดค้างที่โค้ดเพื่อคัดลอก'}}
+function codes(){const box=$('al');box.textContent='';const l=readC();
+ if(!l.length){box.textContent='ยังไม่มีโค้ดที่สร้างจากเครื่องนี้';return}
+ for(const code of [...l].reverse()){const x=readCode(code);if(!x)continue;
+  const d=document.createElement('div'),n=document.createElement('b'),i=document.createElement('span'),row=document.createElement('p'),c=document.createElement('button'),del=document.createElement('button');
+  n.textContent=code;i.textContent=(x.wheel?'🎡 วงล้อ':'🪙 '+x.coins.toLocaleString()+' คอยน์')+' · '+(x.expired?'⛔ หมดอายุแล้ว':x.until?'ใช้ได้ถึง '+new Date(x.until).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):'✅ ไม่หมดอายุ');
+  c.textContent='📋 คัดลอก';c.className='blue';c.onclick=()=>copy(code);
+  del.textContent='🗑️ ลบจากรายการ';del.className='gold';del.onclick=()=>{if(del.dataset.sure){saveC(readC().filter(v=>v!==code));codes()}else{del.dataset.sure=1;del.textContent='แตะอีกครั้งเพื่อลบ'}};
+  row.append(c,del);d.append(n,i,row);box.append(d)}}
+$('ain').onclick=()=>{if($('ap').value!==ADMIN_PASS){$('am').textContent='❌ รหัสไม่ถูกต้อง';return}$('am').textContent='';$('alogin').hidden=true;$('apanel').hidden=false;codes()};
+$('rw').onchange=()=>$('av').hidden=$('rw').value==='w';
+$('as').onclick=()=>{const name=norm($('ac').value),w=$('rw').value==='w',n=Number($('av').value),u=$('au').value,until=u?new Date(u).getTime():0;
+ if(!name)return $('am').textContent='❌ กรอกชื่อโค้ดก่อน';
+ if(!w&&!(Number.isInteger(n)&&n>0&&n<1000000))return $('am').textContent='❌ ใส่จำนวนคอยน์ 1–999,999';
+ if(u&&until<=Date.now())return $('am').textContent='❌ เวลาหมดอายุต้องเป็นอนาคต';
+ const p=[name,(w?0:n).toString(36).toUpperCase(),u?Math.floor((until-T0)/60000).toString(36).toUpperCase():'0'],code=p.join('-')+'-'+sign(p.join('|'));
+ saveC([...readC().filter(v=>v!==code),code]);codes();$('ac').value='';$('am').textContent='✅ สร้างแล้ว กดคัดลอกไปส่งเพื่อนได้เลย'};
+$('ok').onclick=()=>$('ov').hidden=true;
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(b.dataset.p));
+render();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)me={n:String(v.n??''),c:Number(v.c)||0,used:Array.isArray(v.used)?v.used:[],w:Array.isArray(v.w)?v.w:[],id:typeof v.id==='string'?v.id:undefined,h:Array.isArray(v.h)?v.h:[]}}catch(e){}
+ready=true;$('nm').value=me.n;$('status').textContent='ข้อมูลเก็บไว้ในเครื่องนี้';render();if(!me.n)show('mem');
+if(readQ().length)flush();addEventListener('online',flush);$('status').onclick=flush;
+</script>
+<style id="toon">
+:root{--ink:#24305e}
+body{background:linear-gradient(#7ccbff,#c9ecff 55%,#fff3cf) fixed;color:var(--ink);padding-bottom:150px}
+.sky .cloud{width:110px;opacity:.9;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(36px)}}
+.star{color:#fff;font-size:1.4rem;animation:tw 2.5s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.3;transform:scale(.6) rotate(90deg)}}
+.card,.stats div{background:#fffffff2;color:var(--ink);border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.card{border-radius:28px;padding:18px;gap:12px}.stats div{border-radius:20px;padding:10px}.stats b{color:#e8590c}
+h1{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+.hero svg{animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-9px) rotate(2deg)}}
+.ribbon{background:#ff6b9d;border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);border-radius:999px;padding:4px 28px}
+button,.gold,.gold[aria-pressed=true],.blue,.box button{border:3px solid var(--ink);border-radius:20px;color:var(--ink);background:#ffd43b;box-shadow:inset 0 3px 0 #ffffff99,0 5px 0 var(--ink);transition:transform .25s cubic-bezier(.3,1.8,.5,1),box-shadow .15s}
+button:hover{transform:translateY(-3px) scale(1.02)}button:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #7048e8;outline-offset:3px}
+.big{padding:15px}.big[data-p=mem]{background:#8ce99a}.big[data-p=cod]{background:#ff8fb8}.big[data-p=out]{background:#ffd43b}
+.blue{background:#74c0fc}#back{padding:8px 16px;background:#fff}
+input,select{background:#f1f8ff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:12px}
+#status{color:var(--ink)}
+main>section:not([hidden]){animation:in .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes in{from{opacity:0;transform:translateY(20px) scale(.94)}}
+.ov{background:#24305eb3;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.box{background:#fffdf4;color:var(--ink);border:4px solid var(--ink);box-shadow:0 0 0 7px var(--c,#ffd43b),0 14px 0 7px var(--ink)}
+</style>
+<style>
+.wallet{background:linear-gradient(135deg,#7048e8,#e64980 60%,#ff922b);border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);border-radius:26px;padding:20px;margin-bottom:6px}
+.wallet .coins{text-shadow:0 3px 0 var(--ink);color:#ffe066;font-size:2.8rem}.wallet small{text-align:left}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#hs{display:grid;gap:8px;max-height:260px;overflow:auto;text-align:center;font-size:.85rem}
+#hs div{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--ink);border-radius:16px;padding:8px 12px;background:#f8fbff}
+#hs i{font-style:normal;font-size:1.4rem}#hs span{flex:1;min-width:0}#hs small{display:block;text-align:left;color:#66708f}
+#hs .in{color:#2b8a3e}#hs .out{color:#c92a2a}
+</style>
+<style>#alogin,#apanel,#al{display:grid;gap:10px}#alogin[hidden],#apanel[hidden]{display:none}#aw{width:auto}#al div{display:flex;gap:8px;align-items:center;justify-content:space-between;border:2px solid var(--ink);border-radius:14px;padding:8px;font-size:.82rem}#al span{min-width:0;overflow-wrap:anywhere}#al button{flex:none}</style>
+<style>#code{letter-spacing:0}#apanel label{display:grid;gap:4px}#al{max-height:none}#al div{display:grid;gap:4px;justify-items:stretch}#al b{overflow-wrap:anywhere;user-select:all}#al p{display:flex;gap:8px}#al p button{flex:1}#av[hidden]{display:none}</style>
+</body>
+</html>
