@@ -132,7 +132,7 @@ html[data-theme=night] .box{background:#17172f;color:#eef0ff}
 .box.boom{animation:boom 1.6s}@keyframes boom{15%{transform:scale(1.08) rotate(-2deg)}30%{transform:scale(.96) rotate(2deg)}45%{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* หัวเว็บ + วงล้อมุมซ้ายบน */
-header{display:grid;grid-template-columns:66px 1fr 66px;align-items:start;gap:6px;margin-bottom:6px}
+header{display:grid;grid-template-columns:60px 60px 1fr 52px;align-items:start;gap:6px;margin-bottom:6px}
 header .logo{justify-self:center;align-self:center;white-space:nowrap;font-size:1.05rem;margin-top:10px}
 #thm{justify-self:end;width:52px;height:52px;padding:0;border-radius:50%;font-size:.65rem;line-height:1.3}
 #ci{position:relative;width:60px;padding:0;background:none;border:0;box-shadow:none;display:grid;justify-items:center;gap:2px}
@@ -153,21 +153,30 @@ body.gated main,body.gated .hill{display:none}
 /* แจ้งเตือนสั้นๆ */
 #toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:9;background:#27406e;color:#fff;border-radius:99px;padding:8px 18px;font-weight:700;white-space:nowrap}
 #cp{width:100%;font:inherit;border:2px solid #b9d9f5;border-radius:12px;padding:8px;color:#27406e;background:#fff}
+.myid{font-size:.85rem;padding:9px}.myid b{color:var(--acc);letter-spacing:1px;user-select:all}
+.mail{position:relative}#badge{position:absolute;top:-8px;right:-4px;min-width:26px;height:26px;border-radius:99px;background:#ff3b30;color:#fff;border:2px solid #fff;display:grid;place-content:center;font-size:.85rem}
+#badge[hidden]{display:none}.card.got{opacity:.55}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{padding:9px 2px;font-size:.82rem}
+header .mail{position:relative;width:60px;padding:0;background:none;border:0;box-shadow:none;display:grid;justify-items:center;gap:2px}
+header .mail i{width:54px;height:54px;border-radius:50%;background:var(--card);border:4px solid #fff;box-shadow:0 0 0 3px #8fd4ff;display:grid;place-content:center;font-style:normal;font-size:1.6rem}
+header .mail span{font-size:.65rem;white-space:nowrap;font-weight:700}
+header .logo{font-size:.95rem;padding-inline:12px}
+@media (max-width:359px){header{grid-template-columns:54px 54px 1fr 46px;gap:2px}header #ci,header .mail{width:54px}header .mail i,header #ci i{width:48px;height:48px}header #thm{width:46px;height:46px}header .logo{font-size:.78rem;padding-inline:7px}}
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i class="day"></i><i class="night"></i><span class="orb"></span><span class="cl" style="top:110px;left:6%"></span><span class="cl" style="top:44%;right:10%;animation-delay:-6s"></span><span class="cl" style="top:72%;left:12%;animation-delay:-10s"></span><span id="stars"></span></div>
 <div class="hill" aria-hidden="true"></div>
 <main>
-<header><button id="ci" aria-label="วงล้อประจำวัน"><i aria-hidden="true"></i><span id="cis"></span></button><div class="logo">ISME GAMES</div><button id="thm" aria-label="เปลี่ยนธีม"></button></header>
+<header><button id="ci" aria-label="วงล้อประจำวัน"><i aria-hidden="true"></i><span id="cis"></span></button><button class="mail" data-p="inb" aria-label="กล่องจดหมาย"><i aria-hidden="true">📬</i><span>จดหมาย</span><b id="badge" hidden></b></button><div class="logo">ISME GAMES</div><button id="thm" aria-label="เปลี่ยนธีม"></button></header>
 <button id="back" data-p="home" hidden>‹ หน้าแรก</button>
 
 <section id="home">
- <div class="c event"><b>เว็บ v.1.15 · รายละเอียดกิจกรรม</b><p>กิจกรรมแจกเงินของอิสมี<br>จัดขึ้น 24 ธ.ค. 69 ถึง 24 ม.ค. 70 เท่านั้นน</p></div>
+ <div class="c event"><b>เว็บ v.1.50 · รายละเอียดกิจกรรม</b><p>กิจกรรมแจกเงินของอิสมี<br>จัดขึ้น 24 ธ.ค. 69 ถึง 24 ม.ค. 70 เท่านั้นน</p></div>
  <div class="card prof">
   <label class="ava" title="ใส่รูปโปรไฟล์"><img id="avi" alt="รูปโปรไฟล์" hidden><span id="ava0" aria-hidden="true">🙂</span><em aria-hidden="true">📷</em><input id="avf" type="file" accept="image/*" aria-label="ใส่รูปโปรไฟล์"></label>
   <button class="who" data-p="mem"><small id="hello"></small><b id="hn"></b><span class="money">🪙 <span id="total">0</span></span><small id="hb"></small><small class="hint">แตะดูกระเป๋าตังค์และประวัติ ›</small></button>
  </div>
+ <button class="myid" id="mycp" aria-label="คัดลอกรหัสประจำตัว">🆔 รหัสประจำตัว <b id="myid">-</b> 📋</button>
  <div class="menu">
   <button data-p="cod"><i>🎁</i>กรอกโค้ด</button>
   <button data-p="out"><i>💸</i>ถอนเงิน</button>
@@ -185,6 +194,13 @@ body.gated main,body.gated .hill{display:none}
   <div class="g2 c"><div><small>รับเข้า</small><b class="in" id="sin">0</b></div><div><small>ถอนออก</small><b class="out" id="sout">0</b></div></div>
   <div class="chips" id="flt"><button data-f="all" class="on">ทั้งหมด</button><button data-f="in">รับเข้า</button><button data-f="out">ถอนออก</button></div><div class="list" id="hs"></div></div>
  <div class="card"><label class="f">✏️ ชื่อสมาชิก<input id="nm" maxlength="20" placeholder="กรอกชื่อสมาชิก"></label><button class="pk" id="sv" disabled>💾 บันทึกชื่อ</button><small class="c">ชื่อและยอดคอยน์จะส่งให้เจ้าของเว็บทาง Discord</small></div>
+</section>
+
+<section id="inb" hidden>
+ <h2>📬 กล่องจดหมาย</h2>
+ <div class="list" id="ml"></div>
+ <button class="sk" id="mr">🔄 โหลดใหม่</button>
+ <small class="c" id="ms"></small>
 </section>
 
 <section id="cod" hidden>
@@ -212,7 +228,7 @@ body.gated main,body.gated .hill{display:none}
  <div class="card" id="alogin"><div class="hero" aria-hidden="true">🔐</div><input id="ap" type="password" placeholder="รหัสแอดมิน" aria-label="รหัสแอดมิน"><button class="go" id="ain">เข้าระบบ</button></div>
  <div id="apanel" class="list" hidden>
   <div class="g3"><div class="stat"><small>ทั้งหมด</small><b id="s0">0</b></div><div class="stat"><small>ใช้ได้</small><b class="in" id="s1">0</b></div><div class="stat"><small>หมดอายุ</small><b class="out" id="s2">0</b></div></div>
-  <div class="tabs" id="tabs"><button data-t="mk" class="on">✨ สร้างโค้ด</button><button data-t="ls">📋 รายการ</button></div>
+  <div class="tabs" id="tabs"><button data-t="mk" class="on">✨ สร้างโค้ด</button><button data-t="ls">📋 รายการ</button><button data-t="gf">📮 ส่งของขวัญ</button></div>
   <div class="card" id="t-mk">
    <label class="f">ชื่อโค้ด</label><div style="display:flex;gap:8px"><input id="ac" maxlength="12" placeholder="สั้นๆ ไทยหรืออังกฤษ" aria-label="ชื่อโค้ด"><button id="dice" aria-label="สุ่มชื่อ">🎲</button></div>
    <label class="f">รางวัล</label><div class="chips" id="rw"><button data-r="c" class="on">🪙 คอยน์</button><button data-r="w">🎡 วงล้อ</button><button data-r="t">🎟️ หลายคน</button></div>
@@ -225,6 +241,19 @@ body.gated main,body.gated .hill{display:none}
    <div id="made" class="newc" hidden></div>
   </div>
   <div class="card" id="t-ls" hidden><input id="find" placeholder="🔍 ค้นหาโค้ด" aria-label="ค้นหาโค้ด"><div class="list" id="al"></div></div>
+  <div class="card" id="t-gf" hidden>
+   <label class="f">ส่งให้ใคร</label><div class="chips" id="gto"><button data-v="one" class="on">👤 รายคน</button><button data-v="*">👥 ทุกคน</button></div>
+   <input id="gid" placeholder="รหัสประจำตัว เช่น M-1A2B3C" aria-label="รหัสประจำตัวผู้รับ" autocomplete="off" autocapitalize="characters" spellcheck="false">
+   <label class="f">ของขวัญ</label><div class="chips" id="gty"><button data-v="c" class="on">🪙 คอยน์</button><button data-v="w">🎡 วงล้อ</button><button data-v="g">✨ วงล้อทอง</button><button data-v="d">🌸 วงล้อดอกไม้</button></div>
+   <input id="gn2" type="number" min="1" value="500" inputmode="numeric" aria-label="จำนวนคอยน์ของขวัญ">
+   <label class="f">ข้อความถึงผู้รับ (ไม่ใส่ก็ได้)<input id="gmsg" maxlength="40" placeholder="เช่น สุขสันต์ปีใหม่"></label>
+   <label class="f">เปิดรับได้ภายใน</label><div class="chips" id="gex"><button data-v="1">1 วัน</button><button data-v="7" class="on">7 วัน</button><button data-v="30">30 วัน</button></div>
+   <button class="go" id="gsend">📮 ส่งของขวัญ</button>
+   <small class="c" id="gst"></small>
+   <button id="diag">🔧 ตรวจการเชื่อมต่อ Discord</button>
+   <small id="dg" style="white-space:pre-line;user-select:all"></small>
+   <h3>ของขวัญที่ส่งอยู่</h3><div class="list" id="gl2"></div>
+  </div>
   <button id="aout">🚪 ออกจากระบบ</button>
  </div>
  <small class="c" id="am"></small>
@@ -240,7 +269,7 @@ body.gated main,body.gated .hill{display:none}
 <section id="news" hidden><h2>📣 มีอะไรมาใหม่?</h2><div id="nl" class="list"></div></section>
 <small id="status"></small>
 </main>
-<div id="gate" hidden><form class="card c" id="gf"><div class="crown" aria-hidden="true">👑</div><h2>ก่อนไปดูเว็บ<br>ตั้งชื่อก่อนนะที่รัก ❤️👑</h2><input id="gn" maxlength="20" placeholder="ชื่อของเธอ" aria-label="ชื่อของเธอ" autocomplete="off"><button class="pk" id="gb">เข้าเว็บเลย 💕</button><small id="ge">ชื่อและยอดคอยน์จะส่งให้เจ้าของเว็บทาง Discord</small></form></div>
+<div id="gate" hidden><form class="card c" id="gf"><div class="crown" aria-hidden="true">👑</div><h2>ก่อนไปดูเว็บ<br>ตั้งชื่อก่อนนะที่รัก ❤️👑</h2><input id="gn" maxlength="20" placeholder="ชื่อของเธอ" aria-label="ชื่อของเธอ" autocomplete="off"><button class="pk" id="gb" type="button">เข้าเว็บเลย 💕</button><small id="ge">ชื่อและยอดคอยน์จะส่งให้เจ้าของเว็บทาง Discord</small></form></div>
 <div id="toast" role="status" hidden></div>
 
 <div class="ov" id="ask" hidden role="dialog" aria-modal="true"><div class="box"><div class="i">🌙</div><h3>มืดแล้วนะ ปรับแสงบ่?</h3><p>ท้องฟ้าเปลี่ยนเป็นธีมกลางคืนแล้ว</p><button id="yn">🌙 เอาแบบมืด</button><button id="yd">☀️ ขอสว่างเหมือนเดิม</button><small>เปลี่ยนทีหลังได้ที่ปุ่มมุมขวาบน</small></div></div>
@@ -253,7 +282,7 @@ const DISCORD_WEBHOOK='https://discord.com/api/webhooks/1585969900571205634/1vVA
 const ADMIN_PASS='B123',SECRET='isme-cheereen-2026';
 const CODES={CHEEREEN:{wheel:true},ISME1000:{coins:1000},ISME:{expired:true},'บัสรี':{expired:true},ISMEOLD:{expired:true}};
 // [คอยน์, โอกาสออกเป็น %]
-const PRIZES=[[10,24],[20,20],[30,16],[50,14],[75,9],[100,7],[150,5],[200,3],[300,1.5],[500,0.5]];
+const PRIZES=[[50,34],[100,27],[150,17],[200,12],[300,7],[500,3]];
 // วงล้อทอง และโอกาสเริ่มต้น (%) ของวงล้อทอง / วงล้อ GOD
 const GOLD=[[200,28],[300,22],[400,16],[500,12],[700,9],[1000,7],[1200,3],[1500,2],[2000,1]];
 // วงล้อประจำวัน: [คอยน์, โอกาส %] · เสาร์-อาทิตย์ คูณ 2
@@ -306,14 +335,14 @@ function bal(){const c=me.c,b=Number($('amt').value)||0;
 /* ยังไม่มีชื่อ = เห็นหน้าตั้งชื่อก่อน */
 function gate(){const need=ready&&!me.n;$('gate').hidden=!need;document.body.classList.toggle('gated',need)}
 function render(){$('hn').textContent=me.n||'กรอกชื่อก่อนน้าที่รักก 💕';$('total').textContent=$('wc').textContent=fmt(me.c);
- $('wn').textContent=me.n||'ยังไม่ได้ตั้งชื่อ';$('wid').textContent=me.id||'';$('wb').textContent=$('hb').textContent='= '+baht(me.c)+' บาท';
+ $('wn').textContent=me.n||'ยังไม่ได้ตั้งชื่อ';$('wid').textContent=$('myid').textContent=me.id||'-';if(ready&&me.n&&!me.id)setTimeout(uid);mail();$('wb').textContent=$('hb').textContent='= '+baht(me.c)+' บาท';
  bal();hist();checkin();gate();$('go').disabled=$('wd').disabled=$('sv').disabled=!ready}
 const hooked=()=>/^https:\/\/(ptb\.|canary\.)?discord(app)?\.com\/api\/webhooks\//.test(DISCORD_WEBHOOK);
 function uid(){if(!me.id)put({...me,id:'M-'+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase()});return me.id}
-const msg=(title,extra='')=>`**${title}**\nสมาชิก: ${me.n} (${uid()})\nยอดรวม: ${me.c.toLocaleString()} คอยน์ = ${baht(me.c)} บาท${extra}\nเวลา: ${new Date().toLocaleString('th-TH')}`;
+const msg=(title,extra='')=>`**${title}**\nสมาชิก: ${me.n}\nรหัสประจำตัว: ${uid()}\nยอดรวม: ${me.c.toLocaleString()} คอยน์ = ${baht(me.c)} บาท${extra}\nเวลา: ${new Date().toLocaleString('th-TH')}`;
 let why='';
 async function send(content){if(!hooked()){why='หน้านี้ยังไม่มีลิงก์ Webhook ให้เปิดจากลิงก์ GitHub';return false}
- const a=new AbortController(),t=setTimeout(()=>a.abort(),10000),f=new FormData();f.append('payload_json',JSON.stringify({content,allowed_mentions:{parse:[]}}));
+ const a=new AbortController(),t=setTimeout(()=>a.abort(),10000),f=new FormData();f.append('payload_json',JSON.stringify({username:'ISME GAMES',content,allowed_mentions:{parse:[]}}));
  try{const r=await fetch(DISCORD_WEBHOOK,{method:'POST',body:f,signal:a.signal});if(r.ok)return true;
   why=r.status===401||r.status===404?'Webhook ถูกลบหรือลิงก์ผิด ('+r.status+') ให้สร้างใหม่':r.status===429?'ส่งถี่เกินไป รอสักครู่':'Discord ตอบกลับ '+r.status;return false}
  catch(e){why='ต่อ Discord ไม่ได้ เช็กเน็ต หรือเปิดด้วย Chrome / Safari';return false}finally{clearTimeout(t)}}
@@ -326,7 +355,7 @@ function popup(icon,title,text,color){$('wh').hidden=true;$('ok').disabled=false
 async function put(m){me=m;render();try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){$('status').textContent='เครื่องนี้บันทึกไม่ได้ ปิดหน้าแล้วข้อมูลจะหาย'}}
 const fail=()=>popup('⚠️','บันทึกไม่สำเร็จ','ลองใหม่อีกครั้ง ถ้ายังไม่ได้ ให้เจ้าของเว็บเช็กสิทธิ์การใช้งาน','#fb7185');
 function show(p){if(p!=='gm')endGame();
- for(const q of ['home','mem','cod','out','adm','gm','news'])$(q).hidden=q!==p;$('back').hidden=p==='home';if(p==='gm')preview();scrollTo(0,0)}
+ for(const q of ['home','mem','cod','out','adm','gm','news','inb'])$(q).hidden=q!==p;$('back').hidden=p==='home';if(p==='gm')preview();scrollTo(0,0);if(p==='inb'){mail();loadBox()}}
 const needName=()=>{if(me.n)return false;show('home');gate();return true};
 $('sv').onclick=async()=>{const n=$('nm').value.trim();if(!n)return popup('✏️','ยังไม่ได้กรอกชื่อ','พิมพ์ชื่อก่อนน้าา','#60a5fa');$('sv').disabled=true;const old=me.n;try{await put({...me,n});if(n!==old)report(old?'เปลี่ยนชื่อ':'สมาชิกใหม่',old?'\nชื่อเดิม: '+old:'');popup('✅','บันทึกแล้ว!',n,'#43c463')}catch(e){fail()}$('sv').disabled=false};
 $('go').onclick=async()=>{
@@ -363,13 +392,13 @@ async function turn(list,i,col,ink){const c=$('wc2'),calm=matchMedia('(prefers-r
  c.style.transition='none';c.style.transform='rotate(0deg)';c.getBoundingClientRect();
  c.style.transition=calm?'none':'transform 4.5s cubic-bezier(.15,.7,.1,1)';c.style.transform='rotate('+(360*6-(i+.5)*360/list.length)+'deg)';await sleep(calm?300:4700)}
 async function upgrade(mode,title,text){$('box').classList.add(mode,'boom');$('t').textContent=title;$('d').textContent=text;confetti(mode==='gold'?['✨','🌟','🪙']:['⚡','👑','✨']);await sleep(1800);$('box').classList.remove('boom')}
-async function spin(k,x){
+async function spin(k,x,label='โค้ด '+k){
  const gold=rand()<(x?.gold??GOLD_PCT),god=GOD_ON&&rand()<(x?.god??GOD_PCT),win=god&&rand()<GOD_WIN;
  const list=gold?GOLD:PRIZES,i=pick(list),v=list[i][0],bonus=win?GOD_PRIZE:0,total=v+bonus;
  // บันทึกผลก่อนหมุน ปิดหน้ากลางคันก็ไม่เสียรางวัล
- await put({...me,c:me.c+total,used:[...me.used,k],h:addH((god?'GOD · ':gold?'วงล้อทอง · ':'โค้ด ')+k,total)});$('code').value='';
- report('หมุนวงล้อ (โค้ด '+k+')',(gold?'\n✨ ได้วงล้อทอง':'')+(god?'\n👑 ได้วงล้อ GOD: '+(win?'ชนะ +'+GOD_PRIZE.toLocaleString():'ไม่ได้'):'')+'\nได้รับ: '+total.toLocaleString()+' คอยน์');
- popup('🎡','โค้ดนี้มีวงล้อ!','กำลังหมุน…','#ffd43b');$('i').hidden=true;$('wh').hidden=false;$('ok').disabled=true;
+ await put({...me,c:me.c+total,used:[...me.used,k],h:addH((god?'GOD · ':gold?'วงล้อทอง · ':'')+label,total)});$('code').value='';
+ report('หมุนวงล้อ ('+label+')',(gold?'\n✨ ได้วงล้อทอง':'')+(god?'\n👑 ได้วงล้อ GOD: '+(win?'ชนะ +'+GOD_PRIZE.toLocaleString():'ไม่ได้'):'')+'\nได้รับ: '+total.toLocaleString()+' คอยน์');
+ popup('🎡','ได้หมุนวงล้อ!','กำลังหมุน…','#ffd43b');$('i').hidden=true;$('wh').hidden=false;$('ok').disabled=true;
  await turn(PRIZES,gold?pick(PRIZES):i);
  if(gold){await upgrade('gold','✨ วงล้อทอง!! ✨','อัปเกรดแล้ว หมุนใหม่เลย');wheel(GOLD,GOLDS);$('d').textContent='กำลังหมุนวงล้อทอง…';await turn(GOLD,i,GOLDS)}
  $('t').textContent='ได้ '+v.toLocaleString()+' คอยน์!';
@@ -430,7 +459,7 @@ $('wd').onclick=async()=>{
  if(!hooked())return popup('⚙️','ยังถอนไม่ได้','หน้านี้ยังไม่มีลิงก์ Webhook คอยน์ยังอยู่ครบ','#9ca3af');
  $('wd').disabled=true;
  const r={id:'ISME-'+Date.now().toString(36).toUpperCase(),at:Date.now(),coins,left:me.c-coins,way};
- const text=`**💸 ขอถอนเงิน ${r.id}**\nสมาชิก: ${me.n} (${uid()})\nยอดถอน: ${baht(coins)} บาท\nช่องทาง: ${way}${tm?'\nเบอร์ทรู: '+ph:''}\nคงเหลือ: ${fmt(r.left)} คอยน์\nเวลา: ${new Date().toLocaleString('th-TH')}`;
+ const text=`**💸 ขอถอนเงิน ${r.id}**\nสมาชิก: ${me.n}\nรหัสประจำตัว: ${uid()}\nยอดถอน: ${baht(coins)} บาท\nช่องทาง: ${way}${tm?'\nเบอร์ทรู: '+ph:''}\nคงเหลือ: ${fmt(r.left)} คอยน์\nเวลา: ${new Date().toLocaleString('th-TH')}`;
  if(await send(text)){await put({...me,c:me.c-coins,w:[...me.w,r].slice(-20),h:addH('ถอน '+way,-coins,r.at)});$('ph').value='';receipt(r);flush()}
  else popup('⚠️','ส่งไม่สำเร็จ','ยังไม่ได้หักคอยน์ · '+why,'#fb7185');
  $('wd').disabled=false;
@@ -485,7 +514,7 @@ const pickChip=(box,b)=>[...box.children].forEach(x=>x.classList.toggle('on',x==
 $('rw').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;rw=b.dataset.r;pickChip($('rw'),b);for(const k of ['c','w','t'])$('p-'+k).hidden=k!==rw};
 $('exp').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;exp=b.dataset.h;pickChip($('exp'),b);$('au').hidden=exp!=='c'};
 document.querySelectorAll('[data-for]').forEach(box=>box.onclick=e=>{if(e.target.tagName==='BUTTON')$(box.dataset.for).value=e.target.textContent});
-$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;pickChip($('tabs'),b);$('t-mk').hidden=b.dataset.t!=='mk';$('t-ls').hidden=b.dataset.t!=='ls';codes()};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;pickChip($('tabs'),b);$('t-mk').hidden=b.dataset.t!=='mk';$('t-ls').hidden=b.dataset.t!=='ls';$('t-gf').hidden=b.dataset.t!=='gf';codes();if(b.dataset.t==='gf')loadBox().then(sent)};
 $('dice').onclick=()=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ';$('ac').value=Array.from({length:4},()=>a[Math.random()*a.length|0]).join('')};
 $('find').oninput=codes;
 function login(){if($('ap').value!==ADMIN_PASS){$('am').textContent='❌ รหัสไม่ถูกต้อง';return}$('ap').value='';$('am').textContent='';$('alogin').hidden=true;$('apanel').hidden=false;codes()}
@@ -507,16 +536,97 @@ $('as').onclick=()=>{const err=t=>$('am').textContent='❌ '+t,nm=norm($('ac').v
  box.append(el('b','✅ สร้างแล้ว!'),el('div',rw==='t'?'🎟️ '+nm+' · '+made.length+' โค้ด':made[0],'codetxt'),el('small',(rw==='t'?'':what(x)+' · ')+when(x)),btn(rw==='t'?'📋 คัดลอกทั้งชุด':'📋 คัดลอกโค้ด',()=>rw==='t'?give(made):copy(made[0]),'pk'));
  $('am').textContent=''};
 
+/* ===== กล่องจดหมาย: เก็บไว้ในข้อความของ Webhook ทุกเครื่องจึงเห็นตรงกัน ===== */
+let gifts=[],mailState='',loadedAt=0;
+async function api(path,method='GET',body){const a=new AbortController(),t=setTimeout(()=>a.abort(),10000);
+ try{const r=await fetch(DISCORD_WEBHOOK+path,{method,signal:a.signal,cache:'no-store',...(body?{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
+  if(!r.ok){const e=new Error('Discord ตอบกลับ '+r.status);e.status=r.status;throw e}return await r.json()}finally{clearTimeout(t)}}
+const boxId=async()=>((await api('')).name||'').match(/^ISME BOX (\d+)$/)?.[1]||'';
+const sign=g=>hash('gift|'+JSON.stringify(g.slice(0,6)));
+const pack=list=>({username:'ISME GAMES',allowed_mentions:{parse:[]},embeds:[{title:'📬 ตู้จดหมายของเว็บ (ห้ามลบข้อความนี้)',description:JSON.stringify(list)}]});
+// อ่านตู้: คืน {id,list} · ยังไม่มีตู้ = id ว่าง · อ่านไม่ได้ = throw (กันเขียนทับของเดิม)
+async function readBox(){let id='';try{id=localStorage.getItem('isme-box')||''}catch(e){}
+ const get=async i=>JSON.parse((await api('/messages/'+i)).embeds[0].description);
+ const real=await boxId().catch(e=>{if(id)return id;throw e});
+ if(!real)return{id:'',list:[]};
+ let list;try{list=await get(real)}catch(e){if(e.status===404)return{id:'',list:[]};throw e}
+ try{localStorage.setItem('isme-box',real)}catch(e){}
+ return{id:real,list:list.filter(g=>Array.isArray(g)&&sign(g)===g[6])}}
+async function loadBox(){if(!hooked())return;loadedAt=Date.now();$('ms').textContent='กำลังโหลด…';
+ try{gifts=(await readBox()).list;mailState='';}catch(e){mailState='⚠️ โหลดจดหมายไม่ได้ เช็กเน็ตแล้วลองใหม่'}
+ mail();$('ms').textContent=mailState}
+const WHAT={c:g=>'🪙 '+fmt(g[3])+' คอยน์',w:()=>'🎡 หมุนวงล้อ',g:()=>'✨ หมุนวงล้อทอง',d:()=>'🌸 หมุนวงล้อดอกไม้'};
+const mine=()=>gifts.filter(g=>(g[1]==='*'||g[1]===me.id)&&g[4]>Date.now()&&WHAT[g[2]]);
+function mail(){const list=mine().reverse(),fresh=list.filter(g=>!me.used.includes('GIFT-'+g[0])),box=$('ml');
+ $('badge').textContent=fresh.length;$('badge').hidden=!fresh.length;box.textContent='';
+ for(const g of list){const got=me.used.includes('GIFT-'+g[0]),d=el('div',undefined,'card c'+(got?' got':''));
+  d.append(el('div','🎁','big'),el('b',WHAT[g[2]](g)));if(g[5])d.append(el('div','“'+g[5]+'”'));
+  d.append(el('small',(g[1]==='*'?'ของขวัญให้ทุกคน':'ส่งให้คุณโดยเฉพาะ')+' · รับได้ถึง '+stamp(g[4])));
+  const b=btn(got?'✓ รับแล้ว':'เปิดของขวัญ',()=>claim(g),got?'':'pk');b.disabled=got||!ready||spinning;d.append(b);box.append(d)}
+ if(!list.length)box.append(el('small','ยังไม่มีจดหมาย 🍃','c'))}
+async function claim(g){const k='GIFT-'+g[0];if(spinning||me.used.includes(k)||needName())return;
+ if(g[4]<=Date.now())return popup('⏰','หมดเวลารับแล้ว','ของขวัญชิ้นนี้หมดอายุแล้ว','#9ca3af'),mail();
+ spinning=true;
+ try{if(g[2]==='c'){await put({...me,c:me.c+g[3],used:[...me.used,k],h:addH('ของขวัญจากแอดมิน',g[3])});report('เปิดของขวัญ','\nได้รับ: '+g[3].toLocaleString()+' คอยน์');popup('🎁','ได้รับของขวัญ!',fmt(g[3])+' คอยน์ 🎉','#22c55e');confetti(['🎁','🪙','🎉'])}
+  else if(g[2]==='d'){const i=pick(DAILY),v=DAILY[i][0];await put({...me,c:me.c+v,used:[...me.used,k],h:addH('ของขวัญ วงล้อดอกไม้',v)});report('เปิดของขวัญ (วงล้อดอกไม้)','\nได้รับ: '+v.toLocaleString()+' คอยน์');
+   popup('🌸','วงล้อดอกไม้','กำลังหมุน…','#ffafcc');$('i').hidden=true;$('wh').hidden=false;$('ok').disabled=true;$('box').classList.add('pastel');await turn(DAILY,i,PASTEL,'#7b4b94');$('t').textContent='ได้ '+fmt(v)+' คอยน์!';$('d').textContent='ของขวัญจากแอดมิน 💕';$('ok').disabled=false}
+  else await spin(k,{gold:g[2]==='g'?100:GOLD_PCT},'ของขวัญจากแอดมิน')}
+ finally{spinning=false;checkin();mail()}}
+/* แอดมินส่งของขวัญ */
+let gto='one',gty='c',gex='7',sending=false;
+for(const [id,f] of [['gto',v=>{gto=v;$('gid').hidden=v==='*'}],['gty',v=>{gty=v;$('gn2').hidden=v!=='c'}],['gex',v=>{gex=v}]])$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;pickChip($(id),b);f(b.dataset.v)};
+async function writeBox(change){const cur=await readBox(),list=change(cur.list.filter(g=>g[4]>Date.now())),data=pack(list);
+ if(data.embeds[0].description.length>4000)throw new Error('ตู้จดหมายเต็ม ลบของขวัญเก่าก่อน');
+ if(cur.id)await api('/messages/'+cur.id,'PATCH',data);
+ else{const m=await api('?wait=true','POST',data);await api('','PATCH',{name:'ISME BOX '+m.id});try{localStorage.setItem('isme-box',m.id)}catch(e){}}
+ gifts=list;mail();sent()}
+function sent(){const box=$('gl2');box.textContent='';
+ for(const g of [...gifts].reverse()){if(g[4]<=Date.now()||!WHAT[g[2]])continue;const d=el('div',undefined,'codecard');
+  d.append(el('b',WHAT[g[2]](g)),el('small',(g[1]==='*'?'👥 ทุกคน':'👤 '+g[1])+' · ถึง '+stamp(g[4])+(g[5]?' · “'+g[5]+'”':'')),btn('🗑️ ยกเลิกของขวัญ',async b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='แตะอีกครั้งเพื่อยกเลิก';return}b.disabled=true;
+   try{await writeBox(l=>l.filter(x=>x[0]!==g[0]));$('gst').textContent='✅ ยกเลิกแล้ว (คนที่รับไปก่อนแล้วไม่ถูกหักคืน)'}catch(e){$('gst').textContent='❌ '+e.message;b.disabled=false}}));box.append(d)}
+ if(!box.children.length)box.append(el('small','ยังไม่มี','c'))}
+$('gsend').onclick=async()=>{const st=t=>$('gst').textContent=t,raw=$('gid').value.replace(/\s/g,'').toUpperCase(),to=gto==='*'?'*':'M-'+raw.replace(/^M-?/,''),n=gty==='c'?Number($('gn2').value):0;
+ if(sending)return;if(to!=='*'&&!/^M-[0-9A-Z]{4,8}$/.test(to))return st('❌ รหัสประจำตัวไม่ถูกต้อง ดูได้ใต้โปรไฟล์หรือใน Discord');
+ if(gty==='c'&&!(Number.isInteger(n)&&n>0&&n<1000000))return st('❌ ใส่จำนวนคอยน์ 1–999,999');
+ if(!hooked())return st('❌ ยังไม่มีลิงก์ Webhook');
+ sending=true;$('gsend').disabled=true;st('กำลังส่ง…');
+ const g=[Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36),to,gty,n,Date.now()+Number(gex)*24*HOUR,$('gmsg').value.trim()];g.push(sign(g));
+ try{await writeBox(l=>[...l,g]);st('✅ ส่งแล้ว ผู้รับจะเห็นในกล่องจดหมาย');$('gmsg').value='';
+  saveQ([...readQ(),`**📮 แอดมินส่งของขวัญ**\nถึง: ${to==='*'?'ทุกคน':'รหัสประจำตัว '+to}\nของขวัญ: ${WHAT[gty](g)}`]);flush()}
+ catch(e){st('❌ ส่งไม่สำเร็จ: '+(e.name==='TypeError'||e.name==='AbortError'?'ต่อ Discord ไม่ได้ เช็กเน็ตแล้วลองใหม่':e.message))}
+ sending=false;$('gsend').disabled=false};
+/* ตรวจทีละขั้น ว่าติดตรงไหน */
+$('diag').onclick=async()=>{const out=$('dg'),lines=['เปิดจาก: '+(location.protocol==='file:'?'ไฟล์ในเครื่อง':location.host||'หน้าพรีวิว')];$('diag').disabled=true;
+ const show=()=>out.textContent=lines.join('\n');let name='',mid='';
+ const step=async(label,fn)=>{lines.push('⏳ '+label);show();const i=lines.length-1;
+  try{await fn();lines[i]='✅ '+label}catch(e){lines[i]='❌ '+label+' → '+(e.status?'รหัส '+e.status:e.name==='TypeError'?'เบราว์เซอร์หรือเน็ตบล็อก':e.name==='AbortError'?'รอนานเกินไป':e.message)}show()};
+ await step('1 อ่าน Webhook',async()=>{name=(await api('')).name});
+ await step('2 ส่งข้อความ',async()=>{mid=(await api('?wait=true','POST',{username:'ISME GAMES',content:'🔧 ทดสอบการเชื่อมต่อ'})).id});
+ if(mid){await step('3 อ่านข้อความ',()=>api('/messages/'+mid));
+  await step('4 แก้ข้อความ',()=>api('/messages/'+mid,'PATCH',{content:'🔧 ทดสอบการเชื่อมต่อเสร็จแล้ว'}))}
+ if(name)await step('5 ตั้งชื่อ Webhook',()=>api('','PATCH',{name}));
+ lines.push('แคปหน้าจอนี้ส่งให้คนทำเว็บได้เลย');show();$('diag').disabled=false};
+$('mr').onclick=loadBox;
+$('mycp').onclick=()=>{if(needName())return;copy(uid())};
+
 /* ===== ข่าวใหม่ ===== */
 for(const [title,list] of [
- ['✨ อัปเดต v.1.15',[['👑','เข้าเว็บครั้งแรกตั้งชื่อก่อนน้า'],['👛','แตะโปรไฟล์เพื่อดูกระเป๋าตังค์และประวัติรับ-ถอนเงิน'],['🌸','วงล้อประจำวันย้ายไปมุมซ้ายบน'],['🎁','หน้ากรอกโค้ดใหม่ โอกาสวงล้ออยู่ในรายละเอียดเพิ่มเติม'],['📋','แก้ปุ่มคัดลอกโค้ด'],['⚽','อาร์เคดระดับง่ายยากขึ้นนิดนึง'],['💸','หน้าถอนเงินใหม่ กดเลือกจำนวนได้ และเปิดดูใบเสร็จเก่าได้ทุกใบที่เก็บไว้'],['🔑','โค้ดรุ่นใหม่สั้นลง (โค้ดเก่ายังใช้ได้)'],['⚙️','แอดมินใหม่ มีสรุปจำนวน สุ่มชื่อโค้ด ตั้งวันหมดอายุเร็วๆ และค้นหาโค้ด'],['⏰','วงล้อประจำวันเริ่มวันใหม่ตอน 06:00 น.'],['🌤️','06:00 ท้องฟ้าสีฟ้าสดใส'],['🌙','19:00 ธีมกลางคืน เลือกสว่างหรือมืดได้ที่ปุ่มมุมขวาบน']]],
- ['🎮 ของที่มีอยู่แล้ว',[['👤','หน้าแรกใส่รูปโปรไฟล์ได้'],['🌸','วงล้อประจำวัน หมุนฟรีวันละครั้ง 0–100 คอยน์ เสาร์-อาทิตย์ ×2'],['🎡','โค้ดวงล้อ ลุ้นสูงสุด 500 คอยน์ หรือวงล้อทองสูงสุด 2,000 คอยน์'],['🎯','อาร์เคดระดับกลาง เปิดเกมมาเจอจุดโทษ 20 ลูก'],['🧫','ระดับยาก มีบอลเซลล์แตกตัวที่ 900 เมตร'],['🎟️','สะสมแต้ม 10,000 แลกได้ 1,000 คอยน์ (1 บาท)'],['⏳','กิจกรรมอาร์เคดถึงศุกร์ 1 ม.ค. 2570']]]]){
+ ['🎉 อัปเดตใหญ่ v.1.50',[['🚀','เว็บ ISME GAMES อัปเดตครั้งใหญ่! มีของใหม่เพียบ เลื่อนอ่านได้เลยน้า'],['📬','เปิดตัวกล่องจดหมาย รับของขวัญจากแอดมินได้ในเว็บ'],['🆔','ทุกคนมีรหัสประจำตัวของตัวเองแล้ว'],['🎡','ปรับรางวัลวงล้อโค้ดใหม่'],['🛠️','แก้บั๊กตั้งชื่อไม่ได้']]],
+ ['📬 กล่องจดหมาย',[['📍','ปุ่มอยู่มุมซ้ายบน ข้างวงล้อประจำวัน'],['🔴','มีเลขแดงบอกว่ามีของขวัญยังไม่เปิดกี่ชิ้น'],['🪙','ของขวัญแบบคอยน์ กดเปิดแล้วเข้ากระเป๋าทันที'],['🎡','ของขวัญแบบวงล้อ กดแล้วได้หมุนเลย'],['✨','ของขวัญแบบวงล้อทอง ลุ้นสูงสุด 2,000 คอยน์'],['🌸','ของขวัญแบบวงล้อดอกไม้ ได้หมุนเพิ่มอีกรอบ'],['💌','แอดมินแนบข้อความมาให้ได้ด้วย'],['👥','มีทั้งของขวัญสำหรับทุกคน และของขวัญส่งให้คุณคนเดียว'],['⏰','ของขวัญมีวันหมดเขต อย่าลืมกดรับน้า']]],
+ ['🆔 รหัสประจำตัว',[['👤','อยู่ใต้โปรไฟล์ในหน้าแรก'],['📋','แตะครั้งเดียวเพื่อคัดลอก'],['🎁','ส่งรหัสให้แอดมิน เพื่อรับของขวัญแบบรายคน'],['💬','รหัสจะแนบไปกับข้อความแจ้งเจ้าของเว็บทุกครั้ง']]],
+ ['🎡 วงล้อ',[['🎀','วงล้อโค้ดปกติ รางวัล 50–500 คอยน์ ไม่มีรางวัลต่ำกว่า 50'],['✨','โอกาส 10% อัปเกรดเป็นวงล้อทอง 200–2,000 คอยน์'],['🌸','วงล้อประจำวันยังหมุนฟรีวันละครั้ง เริ่มวันใหม่ 06:00 น.'],['🎉','เสาร์-อาทิตย์ วงล้อประจำวัน ×2']]],
+ ['🛠️ แก้ไขและปรับปรุง',[['✅','แก้ปุ่มตั้งชื่อตอนเข้าเว็บกดไม่ติด'],['⌨️','ตั้งชื่อเสร็จกด Enter บนคีย์บอร์ดได้เลย'],['📱','จัดปุ่มด้านบนใหม่ให้พอดีจอมือถือเล็ก']]],
+ ['👑 สำหรับแอดมิน',[['📮','เพิ่มแท็บส่งของขวัญ ส่งรายคนหรือส่งทุกคน'],['🗓️','เลือกวันหมดเขตได้ 1, 7 หรือ 30 วัน'],['🗑️','ยกเลิกของขวัญที่ส่งไปแล้วได้'],['🔧','มีปุ่มตรวจการเชื่อมต่อ Discord']]],
+ ['✨ อัปเดต v.1.15',[['🎡','วงล้อโค้ดปกติรางวัล 50–500 คอยน์'],['👑','เข้าเว็บครั้งแรกตั้งชื่อก่อนน้า'],['👛','แตะโปรไฟล์เพื่อดูกระเป๋าตังค์และประวัติรับ-ถอนเงิน'],['🌸','วงล้อประจำวันย้ายไปมุมซ้ายบน'],['🎁','หน้ากรอกโค้ดใหม่ โอกาสวงล้ออยู่ในรายละเอียดเพิ่มเติม'],['📋','แก้ปุ่มคัดลอกโค้ด'],['⚽','อาร์เคดระดับง่ายยากขึ้นนิดนึง'],['💸','หน้าถอนเงินใหม่ กดเลือกจำนวนได้ และเปิดดูใบเสร็จเก่าได้ทุกใบที่เก็บไว้'],['🔑','โค้ดรุ่นใหม่สั้นลง (โค้ดเก่ายังใช้ได้)'],['⚙️','แอดมินใหม่ มีสรุปจำนวน สุ่มชื่อโค้ด ตั้งวันหมดอายุเร็วๆ และค้นหาโค้ด'],['⏰','วงล้อประจำวันเริ่มวันใหม่ตอน 06:00 น.'],['🌤️','06:00 ท้องฟ้าสีฟ้าสดใส'],['🌙','19:00 ธีมกลางคืน เลือกสว่างหรือมืดได้ที่ปุ่มมุมขวาบน']]],
+ ['🎮 ของที่มีอยู่แล้ว',[['👤','หน้าแรกใส่รูปโปรไฟล์ได้'],['🌸','วงล้อประจำวัน หมุนฟรีวันละครั้ง 0–100 คอยน์ เสาร์-อาทิตย์ ×2'],['🎡','โค้ดวงล้อ ลุ้น 50–500 คอยน์ หรือวงล้อทองสูงสุด 2,000 คอยน์'],['🎯','อาร์เคดระดับกลาง เปิดเกมมาเจอจุดโทษ 20 ลูก'],['🧫','ระดับยาก มีบอลเซลล์แตกตัวที่ 900 เมตร'],['🎟️','สะสมแต้ม 10,000 แลกได้ 1,000 คอยน์ (1 บาท)'],['⏳','กิจกรรมอาร์เคดถึงศุกร์ 1 ม.ค. 2570']]]]){
  const c=el('div',undefined,'card'),u=el('ul',undefined,'news');c.append(el('h3',title));
  for(const [i,t] of list){const li=el('li');li.append(el('i',i),el('span',t));u.append(li)}c.append(u);$('nl').append(c)}
 
 /* ===== หน้าตั้งชื่อ ===== */
-$('gf').onsubmit=async e=>{e.preventDefault();const n=$('gn').value.trim();if(!n){$('ge').textContent='พิมพ์ชื่อก่อนน้าที่รัก 🥺';$('gn').focus();return}
+// ไม่ใช้การส่งฟอร์ม เพราะบางหน้าพรีวิว/แอปบล็อกไว้ ทำให้กดปุ่มไม่ติด
+const setName=async()=>{const n=$('gn').value.trim();if(!n){$('ge').textContent='พิมพ์ชื่อก่อนน้าที่รัก 🥺';$('gn').focus();return}
  await put({...me,n});$('nm').value=n;report('สมาชิกใหม่','');scrollTo(0,0);tick()};
+$('gb').onclick=setName;$('gf').onsubmit=e=>e.preventDefault();$('gn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();setName()}};
 const gameToday=()=>me.gd&&me.gd.d===dayKey()?Number(me.gd.c)||0:0;
 const G={on:false,mode:0,x:180,tx:180,dir:0,foes:[],balls:[],spikes:[],t:0,m:0,last:0,raf:0};
 const gx=$('gc').getContext('2d');
@@ -646,7 +756,7 @@ $('avf').onchange=()=>{const f=$('avf').files[0];if(!f)return;const u=URL.create
  im.onerror=()=>{URL.revokeObjectURL(u);fail()};im.src=u};
 avatar();
 /* เช็กเวลาเรื่อยๆ: เปลี่ยนธีม รีเซ็ตวงล้อ ถามเรื่องแสง */
-function tick(){theme();checkin();if(!$('gm').hidden&&!G.on)quota();
+function tick(){theme();checkin();if(ready&&Date.now()-loadedAt>180000&&!document.hidden)loadBox();if(!$('gm').hidden&&!G.on)quota();
  if(me.n&&!themeMode&&isNight()&&$('ov').hidden&&!G.on)$('ask').hidden=false}
 setInterval(tick,20000);addEventListener('visibilitychange',tick);
 $('ok').onclick=()=>$('ov').hidden=true;
