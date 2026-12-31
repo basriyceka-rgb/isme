@@ -161,6 +161,9 @@ header .mail i{width:54px;height:54px;border-radius:50%;background:var(--card);b
 header .mail span{font-size:.65rem;white-space:nowrap;font-weight:700}
 header .logo{font-size:.95rem;padding-inline:12px}
 @media (max-width:359px){header{grid-template-columns:54px 54px 1fr 46px;gap:2px}header #ci,header .mail{width:54px}header .mail i,header #ci i{width:48px;height:48px}header #thm{width:46px;height:46px}header .logo{font-size:.78rem;padding-inline:7px}}
+#soon{position:relative;border-radius:26px;overflow:hidden;background:#080822;border:4px solid #ffd43b}#soon[hidden],#gcard[hidden],.shop[hidden]{display:none}
+#fw{display:block;width:100%}.soontext{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;gap:6px;text-shadow:0 2px 10px #000}
+.soontext small{color:#ffd43b;font-size:1rem}.soontext b{font-size:2rem;filter:blur(3px)}.soontext h2{font-size:2.6rem;color:#ffd43b}
 </style>
 </head>
 <body>
@@ -180,7 +183,7 @@ header .logo{font-size:.95rem;padding-inline:12px}
  <div class="menu">
   <button data-p="cod"><i>🎁</i>กรอกโค้ด</button>
   <button data-p="out"><i>💸</i>ถอนเงิน</button>
-  <button data-p="gm"><i>🕹️</i>อาร์เคด</button>
+  <button data-p="gm" id="gmb"><i>🕹️</i>อาร์เคด</button>
   <button data-p="news"><i>📣</i>มีอะไรใหม่?</button>
  </div>
  <button class="adm" data-p="adm">⚙️ แอดมิน</button>
@@ -260,7 +263,8 @@ header .logo{font-size:.95rem;padding-inline:12px}
 </section>
 
 <section id="gm" class="cab" hidden>
- <div class="card"><h2>⚽ หลบนักเตะ ⚽</h2><small id="gend" class="c"></small><div id="lvs"></div><button class="go" id="gs">▶️ เริ่มเกม</button>
+ <div id="soon" hidden><canvas id="fw" width="360" height="420" aria-hidden="true"></canvas><div class="soontext"><small>✨ แอบสปอย ✨</small><b>??? 🎁 ???</b><p>สวัสดีปีใหม่ 2570</p><h2>เร็วๆ นี้</h2></div></div>
+ <div class="card" id="gcard"><h2>⚽ หลบนักเตะ ⚽</h2><small id="gend" class="c"></small><div id="lvs"></div><button class="go" id="gs">▶️ เริ่มเกม</button>
  <canvas id="gc" width="360" height="460" aria-label="สนามเกมหลบนักเตะ"></canvas>
  <div class="g2"><button class="sk" id="gl" aria-label="ไปซ้าย">◀</button><button class="sk" id="gr" aria-label="ไปขวา">▶</button></div>
  <div class="shop"><b>🎟️ แต้มสะสม <span id="gp">0</span></b><button class="go" id="x0"></button><small id="gq"></small></div></div>
@@ -290,9 +294,17 @@ const DAILY=[[0,8],[10,20],[20,20],[30,17],[40,12],[50,10],[60,7],[80,4],[100,2]
 const GOLD_PCT=10,GOD_PCT=1,GOD_ON=false,GOD_WIN=20,GOD_PRIZE=5000;
 // เกมหลบนักเตะ: ชนะด่านได้แต้มสะสม แล้วแลกเป็นคอยน์ · เพดานแลกต่อเครื่องต่อวัน · วันสิ้นสุดกิจกรรม
 const GAME_CAP=3000,TRADES=[[10000,1000]],GAME_END=Date.parse('2027-01-01T23:59:59+07:00');
-const MODES=[{name:'ง่าย',win:1000,pts:1000,sp:236,foe:1.45,fat:0,kick:.41,ball:.78},
- {name:'กลาง',win:1000,pts:2500,sp:280,foe:.92,fat:.75,kick:.28,ball:1,big:3.6},
- {name:'ยากที่สุด',win:1000,pts:5000,sp:275,foe:1.3,fat:.4,kick:.2,ball:1.2,big:5.5,snow:3.8,fire:3.2}];
+const MODES=[{name:'ง่าย',win:1500,pts:1000,sp:236,foe:1.45,fat:0,kick:.41,ball:.78},
+ {name:'กลาง',win:1500,pts:2500,sp:280,foe:.92,fat:.75,kick:.28,ball:1,big:3.6},
+ {name:'ยากที่สุด',win:1500,pts:5000,sp:275,foe:1.3,fat:.4,kick:.2,ball:1.2,big:5.5,snow:3.8,fire:3.2}];
+// ส่งท้ายปี (เวลาไทย): แต้มอัป 19:00–20:00 · 20:00 อาร์เคดปิด · วงล้อปีใหม่ 00:00–07:00
+const UP_FROM=Date.parse('2026-12-31T19:00:00+07:00'),ARC_CLOSE=Date.parse('2026-12-31T20:00:00+07:00');
+const NY_FROM=Date.parse('2027-01-01T00:00:00+07:00'),NY_TO=Date.parse('2027-01-01T07:00:00+07:00');
+// วงล้อปีใหม่: [คอยน์, โอกาส %] · 20 คอยน์ ถึง 10,000 คอยน์ (10 บาท)
+const NEWYEAR=[[20,30],[100,25],[500,20],[1000,14],[3000,7],[5000,3],[10000,1]];
+const HARD_COINS=1000; // ชนะระดับยากได้ 1 บาททันที (นับรวมเพดานอาร์เคดต่อวัน)
+const isUp=()=>Date.now()>=UP_FROM&&Date.now()<ARC_CLOSE;
+const ptsOf=i=>i===2?0:isUp()?[1500,6000][i]:MODES[i].pts;
 const $=id=>document.getElementById(id);
 let me={n:'',c:0,used:[],w:[]},ready=false;const KEY='isme-profile';
 const name=()=>me.n,baht=c=>(c/1000).toLocaleString('th-TH',{maximumFractionDigits:3});
@@ -355,7 +367,7 @@ function popup(icon,title,text,color){$('wh').hidden=true;$('ok').disabled=false
 async function put(m){me=m;render();try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){$('status').textContent='เครื่องนี้บันทึกไม่ได้ ปิดหน้าแล้วข้อมูลจะหาย'}}
 const fail=()=>popup('⚠️','บันทึกไม่สำเร็จ','ลองใหม่อีกครั้ง ถ้ายังไม่ได้ ให้เจ้าของเว็บเช็กสิทธิ์การใช้งาน','#fb7185');
 function show(p){if(p!=='gm')endGame();
- for(const q of ['home','mem','cod','out','adm','gm','news','inb'])$(q).hidden=q!==p;$('back').hidden=p==='home';if(p==='gm')preview();scrollTo(0,0);if(p==='inb'){mail();loadBox()}}
+ for(const q of ['home','mem','cod','out','adm','gm','news','inb'])$(q).hidden=q!==p;$('back').hidden=p==='home';if(p==='gm'){preview();arcade()}scrollTo(0,0);if(p==='inb'){mail();loadBox()}}
 const needName=()=>{if(me.n)return false;show('home');gate();return true};
 $('sv').onclick=async()=>{const n=$('nm').value.trim();if(!n)return popup('✏️','ยังไม่ได้กรอกชื่อ','พิมพ์ชื่อก่อนน้าา','#60a5fa');$('sv').disabled=true;const old=me.n;try{await put({...me,n});if(n!==old)report(old?'เปลี่ยนชื่อ':'สมาชิกใหม่',old?'\nชื่อเดิม: '+old:'');popup('✅','บันทึกแล้ว!',n,'#43c463')}catch(e){fail()}$('sv').disabled=false};
 $('go').onclick=async()=>{
@@ -555,21 +567,26 @@ async function readBox(){let id='';try{id=localStorage.getItem('isme-box')||''}c
 async function loadBox(){if(!hooked())return;loadedAt=Date.now();$('ms').textContent='กำลังโหลด…';
  try{gifts=(await readBox()).list;mailState='';}catch(e){mailState='⚠️ โหลดจดหมายไม่ได้ เช็กเน็ตแล้วลองใหม่'}
  mail();$('ms').textContent=mailState}
-const WHAT={c:g=>'🪙 '+fmt(g[3])+' คอยน์',w:()=>'🎡 หมุนวงล้อ',g:()=>'✨ หมุนวงล้อทอง',d:()=>'🌸 หมุนวงล้อดอกไม้'};
-const mine=()=>gifts.filter(g=>(g[1]==='*'||g[1]===me.id)&&g[4]>Date.now()&&WHAT[g[2]]);
-function mail(){const list=mine().reverse(),fresh=list.filter(g=>!me.used.includes('GIFT-'+g[0])),box=$('ml');
+const WHAT={c:g=>'🪙 '+fmt(g[3])+' คอยน์',w:()=>'🎡 หมุนวงล้อ',g:()=>'✨ หมุนวงล้อทอง',d:()=>'🌸 หมุนวงล้อดอกไม้',ny:()=>'🎆 วงล้อปีใหม่'};
+const NYGIFT=['NY2027','*','ny',0,NY_TO,'สุขสันต์วันปีใหม่ 2570'];
+const early=g=>g[2]==='ny'&&Date.now()<NY_FROM;
+const mine=()=>[...gifts,NYGIFT].filter(g=>(g[1]==='*'||g[1]===me.id)&&g[4]>Date.now()&&WHAT[g[2]]);
+function mail(){const list=mine().reverse(),fresh=list.filter(g=>!early(g)&&!me.used.includes('GIFT-'+g[0])),box=$('ml');
  $('badge').textContent=fresh.length;$('badge').hidden=!fresh.length;box.textContent='';
  for(const g of list){const got=me.used.includes('GIFT-'+g[0]),d=el('div',undefined,'card c'+(got?' got':''));
   d.append(el('div','🎁','big'),el('b',WHAT[g[2]](g)));if(g[5])d.append(el('div','“'+g[5]+'”'));
-  d.append(el('small',(g[1]==='*'?'ของขวัญให้ทุกคน':'ส่งให้คุณโดยเฉพาะ')+' · รับได้ถึง '+stamp(g[4])));
-  const b=btn(got?'✓ รับแล้ว':'เปิดของขวัญ',()=>claim(g),got?'':'pk');b.disabled=got||!ready||spinning;d.append(b);box.append(d)}
+  d.append(el('small',(g[1]==='*'?'ของขวัญให้ทุกคน':'ส่งให้คุณโดยเฉพาะ')+(g[2]==='ny'?' · เปิดได้ 1 ม.ค. 00:00–07:00 น.':' · รับได้ถึง '+stamp(g[4]))));
+  const b=btn(got?'✓ รับแล้ว':early(g)?'⏳ รอเที่ยงคืน':'เปิดของขวัญ',()=>claim(g),got?'':'pk');b.disabled=got||early(g)||!ready||spinning;d.append(b);box.append(d)}
  if(!list.length)box.append(el('small','ยังไม่มีจดหมาย 🍃','c'))}
 async function claim(g){const k='GIFT-'+g[0];if(spinning||me.used.includes(k)||needName())return;
+ if(early(g))return;
  if(g[4]<=Date.now())return popup('⏰','หมดเวลารับแล้ว','ของขวัญชิ้นนี้หมดอายุแล้ว','#9ca3af'),mail();
  spinning=true;
  try{if(g[2]==='c'){await put({...me,c:me.c+g[3],used:[...me.used,k],h:addH('ของขวัญจากแอดมิน',g[3])});report('เปิดของขวัญ','\nได้รับ: '+g[3].toLocaleString()+' คอยน์');popup('🎁','ได้รับของขวัญ!',fmt(g[3])+' คอยน์ 🎉','#22c55e');confetti(['🎁','🪙','🎉'])}
   else if(g[2]==='d'){const i=pick(DAILY),v=DAILY[i][0];await put({...me,c:me.c+v,used:[...me.used,k],h:addH('ของขวัญ วงล้อดอกไม้',v)});report('เปิดของขวัญ (วงล้อดอกไม้)','\nได้รับ: '+v.toLocaleString()+' คอยน์');
    popup('🌸','วงล้อดอกไม้','กำลังหมุน…','#ffafcc');$('i').hidden=true;$('wh').hidden=false;$('ok').disabled=true;$('box').classList.add('pastel');await turn(DAILY,i,PASTEL,'#7b4b94');$('t').textContent='ได้ '+fmt(v)+' คอยน์!';$('d').textContent='ของขวัญจากแอดมิน 💕';$('ok').disabled=false}
+  else if(g[2]==='ny'){const i=pick(NEWYEAR),v=NEWYEAR[i][0];await put({...me,c:me.c+v,used:[...me.used,k],h:addH('ของขวัญ วงล้อปีใหม่',v)});report('🎆 เปิดวงล้อปีใหม่','\nได้รับ: '+v.toLocaleString()+' คอยน์');
+   popup('🎆','สุขสันต์วันปีใหม่!','กำลังหมุน…','#ffd43b');$('i').hidden=true;$('wh').hidden=false;$('ok').disabled=true;await turn(NEWYEAR,i);$('t').textContent='ได้ '+fmt(v)+' คอยน์!';$('d').textContent='สุขสันต์วันปีใหม่ 2570 🎉';confetti(['🎆','🎇','🪙','🎉']);$('ok').disabled=false}
   else await spin(k,{gold:g[2]==='g'?100:GOLD_PCT},'ของขวัญจากแอดมิน')}
  finally{spinning=false;checkin();mail()}}
 /* แอดมินส่งของขวัญ */
@@ -607,10 +624,26 @@ $('diag').onclick=async()=>{const out=$('dg'),lines=['เปิดจาก: '+(
  if(name)await step('5 ตั้งชื่อ Webhook',()=>api('','PATCH',{name}));
  lines.push('แคปหน้าจอนี้ส่งให้คนทำเว็บได้เลย');show();$('diag').disabled=false};
 $('mr').onclick=loadBox;
+let phase='',fwRaf=0,sparks=[],fwT=0;
+function fireworks(now){const c=$('fw');if($('gm').hidden||!ended()){fwRaf=0;return}const g=c.getContext('2d');
+ g.fillStyle='rgba(8,8,34,.22)';g.fillRect(0,0,360,420);
+ if(now>fwT){fwT=now+420;const x=50+Math.random()*260,y=50+Math.random()*210,col=['#ff6b9d','#ffd43b','#69db7c','#4dabf7','#da77f2','#ff922b'][Math.random()*6|0];
+  for(let i=0;i<44;i++){const a=i/44*6.283,v=.6+Math.random()*2.2;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:60,col})}}
+ for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.l--;g.globalAlpha=Math.max(0,p.l/60);g.fillStyle=p.col;g.beginPath();g.arc(p.x,p.y,2.4,0,7);g.fill()}
+ g.globalAlpha=1;sparks=sparks.filter(p=>p.l>0);fwRaf=requestAnimationFrame(fireworks)}
+// หลังปิดอาร์เคด: เหลือปุ่มแลกแต้มไว้เฉพาะคนที่ยังมีแต้มค้าง
+function arcade(){const off=ended();if(off&&G.on)endGame('time');
+ $('soon').hidden=!off;$('gmb').innerHTML=off?'<i>🎆</i>เร็วๆ นี้':'<i>🕹️</i>อาร์เคด';
+ const shop=document.querySelector('.shop');if(off&&shop.parentNode!==$('gm'))$('gm').append(shop);
+ shop.hidden=(me.pts||0)<TRADES[0][0];$('gcard').hidden=off;
+ if(off&&!$('gm').hidden&&!fwRaf)fwRaf=requestAnimationFrame(fireworks)}
+function season(){const now=[isUp(),ended(),Date.now()>=NY_FROM,Date.now()>=NY_TO].join();if(now===phase)return;phase=now;arcade();mail();if(!$('gm').hidden&&!G.on)quota()}
+setInterval(season,1000);
 $('mycp').onclick=()=>{if(needName())return;copy(uid())};
 
 /* ===== ข่าวใหม่ ===== */
 for(const [title,list] of [
+ ['🎆 ส่งท้ายปี',[['🕹️','อาร์เคดเป็นด่านเดียว วิ่ง 1,500 ม. ชนะรับ 1 บาททันที (ไม่เกินวันละ 3 บาท)'],['📈','0–500 ง่าย · 500–1,000 กลาง · 1,000–1,500 ยาก'],['🌵','ช่วงยากมีกำแพงหนาม ชิดขอบคือตาย'],['🎇','20:00 อาร์เคดปิด มีอะไรใหม่เร็วๆ นี้'],['💌','จดหมายปีใหม่ เปิดวงล้อได้ 1 ม.ค. 00:00–07:00 ลุ้นสูงสุด 10 บาท']]],
  ['🎉 อัปเดตใหญ่ v.1.50',[['🚀','เว็บ ISME GAMES อัปเดตครั้งใหญ่! มีของใหม่เพียบ เลื่อนอ่านได้เลยน้า'],['📬','เปิดตัวกล่องจดหมาย รับของขวัญจากแอดมินได้ในเว็บ'],['🆔','ทุกคนมีรหัสประจำตัวของตัวเองแล้ว'],['🎡','ปรับรางวัลวงล้อโค้ดใหม่'],['🛠️','แก้บั๊กตั้งชื่อไม่ได้']]],
  ['📬 กล่องจดหมาย',[['📍','ปุ่มอยู่มุมซ้ายบน ข้างวงล้อประจำวัน'],['🔴','มีเลขแดงบอกว่ามีของขวัญยังไม่เปิดกี่ชิ้น'],['🪙','ของขวัญแบบคอยน์ กดเปิดแล้วเข้ากระเป๋าทันที'],['🎡','ของขวัญแบบวงล้อ กดแล้วได้หมุนเลย'],['✨','ของขวัญแบบวงล้อทอง ลุ้นสูงสุด 2,000 คอยน์'],['🌸','ของขวัญแบบวงล้อดอกไม้ ได้หมุนเพิ่มอีกรอบ'],['💌','แอดมินแนบข้อความมาให้ได้ด้วย'],['👥','มีทั้งของขวัญสำหรับทุกคน และของขวัญส่งให้คุณคนเดียว'],['⏰','ของขวัญมีวันหมดเขต อย่าลืมกดรับน้า']]],
  ['🆔 รหัสประจำตัว',[['👤','อยู่ใต้โปรไฟล์ในหน้าแรก'],['📋','แตะครั้งเดียวเพื่อคัดลอก'],['🎁','ส่งรหัสให้แอดมิน เพื่อรับของขวัญแบบรายคน'],['💬','รหัสจะแนบไปกับข้อความแจ้งเจ้าของเว็บทุกครั้ง']]],
@@ -618,7 +651,7 @@ for(const [title,list] of [
  ['🛠️ แก้ไขและปรับปรุง',[['✅','แก้ปุ่มตั้งชื่อตอนเข้าเว็บกดไม่ติด'],['⌨️','ตั้งชื่อเสร็จกด Enter บนคีย์บอร์ดได้เลย'],['📱','จัดปุ่มด้านบนใหม่ให้พอดีจอมือถือเล็ก']]],
  ['👑 สำหรับแอดมิน',[['📮','เพิ่มแท็บส่งของขวัญ ส่งรายคนหรือส่งทุกคน'],['🗓️','เลือกวันหมดเขตได้ 1, 7 หรือ 30 วัน'],['🗑️','ยกเลิกของขวัญที่ส่งไปแล้วได้'],['🔧','มีปุ่มตรวจการเชื่อมต่อ Discord']]],
  ['✨ อัปเดต v.1.15',[['🎡','วงล้อโค้ดปกติรางวัล 50–500 คอยน์'],['👑','เข้าเว็บครั้งแรกตั้งชื่อก่อนน้า'],['👛','แตะโปรไฟล์เพื่อดูกระเป๋าตังค์และประวัติรับ-ถอนเงิน'],['🌸','วงล้อประจำวันย้ายไปมุมซ้ายบน'],['🎁','หน้ากรอกโค้ดใหม่ โอกาสวงล้ออยู่ในรายละเอียดเพิ่มเติม'],['📋','แก้ปุ่มคัดลอกโค้ด'],['⚽','อาร์เคดระดับง่ายยากขึ้นนิดนึง'],['💸','หน้าถอนเงินใหม่ กดเลือกจำนวนได้ และเปิดดูใบเสร็จเก่าได้ทุกใบที่เก็บไว้'],['🔑','โค้ดรุ่นใหม่สั้นลง (โค้ดเก่ายังใช้ได้)'],['⚙️','แอดมินใหม่ มีสรุปจำนวน สุ่มชื่อโค้ด ตั้งวันหมดอายุเร็วๆ และค้นหาโค้ด'],['⏰','วงล้อประจำวันเริ่มวันใหม่ตอน 06:00 น.'],['🌤️','06:00 ท้องฟ้าสีฟ้าสดใส'],['🌙','19:00 ธีมกลางคืน เลือกสว่างหรือมืดได้ที่ปุ่มมุมขวาบน']]],
- ['🎮 ของที่มีอยู่แล้ว',[['👤','หน้าแรกใส่รูปโปรไฟล์ได้'],['🌸','วงล้อประจำวัน หมุนฟรีวันละครั้ง 0–100 คอยน์ เสาร์-อาทิตย์ ×2'],['🎡','โค้ดวงล้อ ลุ้น 50–500 คอยน์ หรือวงล้อทองสูงสุด 2,000 คอยน์'],['🎯','อาร์เคดระดับกลาง เปิดเกมมาเจอจุดโทษ 20 ลูก'],['🧫','ระดับยาก มีบอลเซลล์แตกตัวที่ 900 เมตร'],['🎟️','สะสมแต้ม 10,000 แลกได้ 1,000 คอยน์ (1 บาท)'],['⏳','กิจกรรมอาร์เคดถึงศุกร์ 1 ม.ค. 2570']]]]){
+ ['🎮 ของที่มีอยู่แล้ว',[['👤','หน้าแรกใส่รูปโปรไฟล์ได้'],['🌸','วงล้อประจำวัน หมุนฟรีวันละครั้ง 0–100 คอยน์ เสาร์-อาทิตย์ ×2'],['🎡','โค้ดวงล้อ ลุ้น 50–500 คอยน์ หรือวงล้อทองสูงสุด 2,000 คอยน์'],['⏳','อาร์เคดปิด 31 ธ.ค. เวลา 20:00 น.']]]]){
  const c=el('div',undefined,'card'),u=el('ul',undefined,'news');c.append(el('h3',title));
  for(const [i,t] of list){const li=el('li');li.append(el('i',i),el('span',t));u.append(li)}c.append(u);$('nl').append(c)}
 
@@ -630,12 +663,13 @@ $('gb').onclick=setName;$('gf').onsubmit=e=>e.preventDefault();$('gn').onkeydown
 const gameToday=()=>me.gd&&me.gd.d===dayKey()?Number(me.gd.c)||0:0;
 const G={on:false,mode:0,x:180,tx:180,dir:0,foes:[],balls:[],spikes:[],t:0,m:0,last:0,raf:0};
 const gx=$('gc').getContext('2d');
-const ended=()=>Date.now()>GAME_END;
+const ended=()=>Date.now()>=ARC_CLOSE;
 function quota(){$('gp').textContent=(me.pts||0).toLocaleString();
  TRADES.forEach(([p,c],i)=>{const b=$('x'+i);b.textContent=p.toLocaleString()+' แต้ม → '+c.toLocaleString()+' คอยน์';b.disabled=!ready||G.on||(me.pts||0)<p||gameToday()+c>GAME_CAP});
- $('gq').textContent='วันนี้แลกแล้ว '+gameToday().toLocaleString()+' / '+GAME_CAP.toLocaleString()+' คอยน์';
- $('gend').textContent=ended()?'⛔ กิจกรรมสิ้นสุดแล้ว (ยังแลกแต้มที่สะสมไว้ได้)':'⏳ กิจกรรมถึงศุกร์ 1 ม.ค. 2570 เวลา 23:59 น.';
- const box=$('lvs');box.textContent='';MODES.forEach((v,i)=>{const b=document.createElement('button'),s=document.createElement('small');b.textContent=['🟢','🟠','🔴'][i]+' '+v.name;s.textContent='+'+v.pts.toLocaleString()+' แต้ม';b.append(s);b.className=i===G.mode?'sel':'';b.disabled=G.on;b.onclick=()=>{G.mode=i;preview()};box.append(b)});
+ $('gq').textContent='วันนี้แลกแล้ว '+gameToday().toLocaleString()+' / '+GAME_CAP.toLocaleString()+' คอยน์ (รวมรางวัลระดับยาก)';
+ $('gend').textContent='🏁 วิ่งถึง 1,500 ม. รับ 1 บาท · อาร์เคดปิด 31 ธ.ค. 20:00 น.';
+ $('gq').hidden=false;
+ $('lvs').hidden=true;
  $('gs').disabled=G.on||ended();$('gc').classList.toggle('play',G.on)}
 TRADES.forEach(([p,c],i)=>$('x'+i).onclick=()=>{if(needName())return;if((me.pts||0)<p||gameToday()+c>GAME_CAP)return;
  put({...me,pts:me.pts-p,c:me.c+c,gd:{d:dayKey(),c:gameToday()+c},h:addH('แลก '+p.toLocaleString()+' แต้ม',c)});report('แลกแต้มเป็นคอยน์','\nใช้: '+p.toLocaleString()+' แต้ม\nได้รับ: '+c.toLocaleString()+' คอยน์\nแต้มคงเหลือ: '+me.pts.toLocaleString());quota();popup('🪙','แลกสำเร็จ!','ได้ '+c.toLocaleString()+' คอยน์','#22c55e')});
@@ -666,6 +700,7 @@ function paint(){const g=gx,off=(G.t*140)%80,M=MODES[G.mode];
  for(let y=-80,i=0;y<480;y+=40,i++){g.fillStyle=(G.mode===2?['#2b5c34','#356d3d']:['#40c057','#37b24d'])[i%2];g.fillRect(0,y+off,360,40)}
  g.strokeStyle='#ffffffaa';g.lineWidth=4;g.strokeRect(10,-5,340,470);
  if(G.goal>0)goal();
+ if(G.mode===2){g.fillStyle='#e9ecef';g.strokeStyle='#c92a2a';g.lineWidth=2;for(let y=34;y<460;y+=24){for(const [x,d] of [[0,1],[360,-1]]){g.beginPath();g.moveTo(x,y);g.lineTo(x+d*22,y+12);g.lineTo(x,y+24);g.closePath();g.fill();g.stroke()}}}
  for(const k of G.spikes){const up=k.wait<=0;g.fillStyle=up?'#ced4da':'#ff6b6b66';g.fillRect(k.x-30,428,60,6);if(up){g.strokeStyle='#1b1f4b';g.lineWidth=2;for(let i=-2;i<=1;i++){g.beginPath();g.moveTo(k.x+i*15,434);g.lineTo(k.x+i*15+7.5,385);g.lineTo(k.x+i*15+15,434);g.closePath();g.fill();g.stroke()}}else{g.fillStyle='#fff';g.font='700 22px sans-serif';g.textAlign='center';g.fillText('⚠',k.x,424)}}
  for(const b of G.balls)if(b.wait>0){g.save();g.translate(b.x,b.y);g.rotate(G.t*5);g.strokeStyle='#e599f7';g.lineWidth=4;g.setLineDash([7,6]);g.beginPath();g.arc(0,0,17,0,7);g.stroke();g.restore()}else ball(b);
  for(const f of G.foes){g.save();g.translate(f.x,f.y);if(f.fat)g.scale(1.55,1.12);man(0,0,f.c,f.n,G.t+f.n);g.restore();if(f.k){ball({x:f.x+17,y:f.y+26});g.fillStyle='#ffe066';g.strokeStyle='#1b1f4b';g.lineWidth=5;g.font='700 28px Mali, sans-serif';g.textAlign='center';g.textBaseline='middle';g.strokeText('!',f.x,f.y-44);g.fillText('!',f.x,f.y-44)}}
@@ -675,26 +710,28 @@ function paint(){const g=gx,off=(G.t*140)%80,M=MODES[G.mode];
  if(G.boost){g.strokeStyle='#ffe066';g.lineWidth=4;g.beginPath();g.ellipse(G.x,434,24,8,0,0,7);g.stroke()}
  man(G.x,405,'#ffd43b','ME',G.on?G.t:0);
  g.fillStyle='#1b1f4bdd';g.fillRect(0,0,360,34);g.fillStyle='#ffd43b';g.fillRect(0,34,360*Math.min(1,G.m/M.win),6);
- g.fillStyle='#fff';g.font='700 18px Mali, sans-serif';g.textBaseline='middle';g.textAlign='left';g.fillText(M.name,12,18);g.textAlign='right';g.fillText(Math.floor(G.m)+' / '+M.win+' ม.',348,18);
+ g.fillStyle='#fff';g.font='700 18px Mali, sans-serif';g.textBaseline='middle';g.textAlign='left';g.fillText(['🟢 ช่วงง่าย','🟠 ช่วงกลาง','🔴 ช่วงยาก'][G.mode],12,18);g.textAlign='right';g.fillText(Math.floor(G.m)+' / '+M.win+' ม.',348,18);
  if(G.msgT>0){g.textAlign='center';g.font='700 28px Mali, sans-serif';g.lineWidth=6;g.strokeStyle='#1b1f4b';g.lineJoin='round';g.strokeText(G.msg,180,215);g.fillStyle='#ffd43b';g.fillText(G.msg,180,215)}}
 const COLS=[42,111,180,249,318],col=()=>Math.max(0,Math.min(4,Math.round((G.x-42)/69)));
 function gapNear(){const m=col();let p=m+(Math.random()<.5?-1:1)*(1+(Math.random()*2|0));if(p<0||p>4)p=m*2-p;return Math.max(0,Math.min(4,p))}
 const rx=aim=>Math.random()<aim?G.x:30+Math.random()*300;
 function penalty(n,solo){G.pk={left:n,wait:solo?1.3:.7,x:G.x,solo};G.foes=[];say('🎯 ลูกจุดโทษ '+n+' ลูก!')}
-function events(){const M=MODES[G.mode],m=G.m,at=(n,v)=>{if(m>=v&&!G.done[n]){G.done[n]=1;return true}return false};
- // พลังวิ่งเร็ว +20% โผล่กลางทาง พลาดแล้วมีให้เก็บอีกรอบ
- if(!G.boost&&(at('p1',450)||at('p2',650))){G.item={x:40+Math.random()*280,y:-20};say('⚡ เก็บพลังวิ่งเร็ว!')}
- if(G.mode===0&&at('wiz',500)){G.wiz=true;G.magic=1.2;say('🧙 พ่อมดมาแล้ว!')}
- if(G.mode===0&&at('wizoff',600)){G.wiz=false;say('✨ พ่อมดไปแล้ว')}
- if(G.mode===1&&at('wiz',350)){G.wiz=true;G.foes=[];G.balls=[];G.goal=10;G.shot=1.4;G.magic=5;say('✨ พ่อมดทองเสกโกล!')}
- if(G.mode===1){if(at('k0',0))penalty(20,true);if(at('k2',560))penalty(4);if(at('k3',800))penalty(5)}
- if(G.mode===2&&at('cell',900)){G.goalEnd=G.t+2.2;G.balls=[{x:G.x,y:-20,vx:0,vy:190,wait:0,r:20,type:'cell'}];G.spikes=[];G.foes=[];say('🧫 บอลเซลล์แตกตัว!')}
- if(G.mode===2){if(at('open',0)){G.goal=50;G.shot=1.2;say('🥅 ลูกยิง 50 ลูก!')}
-  if(at('mix',100))say('🔥❄️ บอลยักษ์ หิมะ ไฟ!');
-  if(at('wiz',500)){G.wiz=true;G.magic=1.5;say('🧙 พ่อมดเสกหนาม!')}}}
-function loop(now){if(!G.on)return;const dt=Math.min((now-G.last)/1000,.05);G.last=now;G.t+=dt;G.m+=dt*14;const M=MODES[G.mode];
+function events(){const m=G.m,at=(n,v)=>{if(m>=v&&!G.done[n]){G.done[n]=1;return true}return false};
+ // ด่านเดียว: 0–500 ง่าย · 500–1000 กลาง · 1000–1500 ยาก
+ if(at('mid',500)){G.mode=1;G.wiz=false;say('🟠 ระดับกลาง!')}
+ if(at('hard',1000)){G.mode=2;G.wiz=false;G.pk=null;G.foes=[];G.balls=[];G.goal=25;G.shot=1.6;G.wallAt=G.t+1.8;say('🔴 ระดับยาก ระวังกำแพง!')}
+ if(!G.boost&&(at('p1',450)||at('p2',850))){G.item={x:60+Math.random()*240,y:-20};say('⚡ เก็บพลังวิ่งเร็ว!')}
+ if(at('wiz',300)){G.wiz=true;G.magic=1.2;say('🧙 พ่อมดมาแล้ว!')}
+ if(at('wizoff',400)){G.wiz=false;say('✨ พ่อมดไปแล้ว')}
+ if(at('k0',530))penalty(10,true);
+ if(at('gold',700)){G.wiz=true;G.foes=[];G.balls=[];G.goal=10;G.shot=1.4;G.magic=5;say('✨ พ่อมดทองเสกโกล!')}
+ if(at('k2',880))penalty(4);
+ if(at('wiz2',1200)){G.wiz=true;G.magic=1.5;say('🧙 พ่อมดเสกหนาม!')}
+ if(at('cell',1380)){G.goalEnd=G.t+2.2;G.balls=[{x:G.x,y:-20,vx:0,vy:190,wait:0,r:20,type:'cell'}];G.spikes=[];G.foes=[];say('🧫 บอลเซลล์แตกตัว!')}}
+function loop(now){if(!G.on)return;const dt=Math.min((now-G.last)/1000,.05);G.last=now;G.t+=dt;G.m+=dt*(G.mode===2?11:14); // ช่วงยากนับระยะช้าลงนิดนึง
+ let M=MODES[G.mode];
  if(G.m>=M.win){G.m=M.win;return endGame('win')}
- events();G.msgT-=dt;G.cast-=dt;G.wx=180+Math.sin(G.t*1.3)*130;const sp=M.sp+40*G.m/M.win;
+ events();M=MODES[G.mode];G.msgT-=dt;G.cast-=dt;G.wx=180+Math.sin(G.t*1.3)*130;const sp=M.sp+30*G.m/M.win;
  if(G.pk&&G.pk.solo)G.goalEnd=G.t+.9;
  const barrage=G.goal>0&&(G.goalEnd=G.t+1.2);
  if(barrage){G.shot-=dt;if(G.shot<=0){G.shot=.32;G.goal--;const x=130+Math.random()*100,y=100,tx=rx(.4),v=sp*.95;G.balls.push({x,y,vx:(tx-x)/((405-y)/v),vy:v,wait:0})}}
@@ -703,7 +740,7 @@ function loop(now){if(!G.on)return;const dt=Math.min((now-G.last)/1000,.05);G.la
   const ease=G.mode===2&&G.wiz?.6:1;
   G.next-=dt*ease;if(G.next<=0){G.next=M.foe;G.foes.push({x:rx(.4),y:-40,fat:Math.random()<M.fat,k:Math.random()<M.kick,c:['#fa5252','#339af0','#f783ac','#845ef7','#ff922b'][Math.random()*5|0],n:2+(Math.random()*20|0)})}
   G.nb-=dt*ease;if(G.nb<=0){G.nb=M.ball;G.balls.push({x:rx(.45),y:-20,vx:(Math.random()-.5)*70,vy:sp*1.15,wait:0})}
-  const mix=G.mode===1||(G.mode===2&&G.m>=100);
+  const mix=G.mode===1||(G.mode===2);
   if(mix&&M.big){G.big-=dt*ease;if(G.big<=0){G.big=M.big;G.balls.push({x:rx(.5),y:-40,vx:0,vy:sp*.6,wait:0,r:29})}}
   if(mix&&M.snow){G.snow-=dt*ease;if(G.snow<=0){G.snow=M.snow;G.balls.push({x:rx(.2),y:-20,vx:(Math.random()-.5)*130,vy:sp*.75,wait:0,r:11,type:'snow'})}}
   if(mix&&M.fire){G.fire-=dt*ease;if(G.fire<=0){G.fire=M.fire;G.balls.push({x:rx(.6),y:-30,vx:0,vy:sp*1.5,wait:0,type:'fire'})}}
@@ -718,12 +755,14 @@ function loop(now){if(!G.on)return;const dt=Math.min((now-G.last)/1000,.05);G.la
  for(const b of [...G.balls])if(b.type==='cell'&&!b.split&&b.y>=265){G.balls.splice(G.balls.indexOf(b),1);for(const vx of [-175,0,175])G.balls.push({x:b.x,y:b.y,vx,vy:270,wait:0,type:'cell',r:11,split:true});b.y=0}
  for(const k of G.spikes){if(k.wait>0)k.wait-=dt;else k.up-=dt}
  G.foes=G.foes.filter(f=>f.y<500);G.balls=G.balls.filter(b=>b.y<490);G.spikes=G.spikes.filter(k=>k.up>0);
- if(G.foes.some(f=>Math.abs(f.x-G.x)<(f.fat?39:28)&&Math.abs(f.y-405)<38)||G.balls.some(b=>b.wait<=0&&Math.hypot(b.x-G.x,b.y-402)<(b.r||11)+14)||G.spikes.some(k=>k.wait<=0&&Math.abs(k.x-G.x)<38))return endGame('hit');
+ if(G.foes.some(f=>Math.abs(f.x-G.x)<(f.fat?39:28)&&Math.abs(f.y-405)<38)||G.balls.some(b=>b.wait<=0&&Math.hypot(b.x-G.x,b.y-402)<(b.r||11)+14)||G.spikes.some(k=>k.wait<=0&&Math.abs(k.x-G.x)<38)||(G.mode===2&&G.t>=G.wallAt&&(G.x<40||G.x>320)))return endGame('hit');
  paint();G.raf=requestAnimationFrame(loop)}
-function reset(){Object.assign(G,{foes:[],balls:[],spikes:[],t:0,m:0,x:180,tx:180,dir:0,wx:180,wiz:false,pk:null,boost:false,item:null,goal:0,goalEnd:0,shot:0,done:{},msg:'',msgT:0,cast:0,next:1,nb:.6,big:2,snow:1.5,fire:2.5,magic:2})}
+function reset(){Object.assign(G,{mode:0,wallAt:0,foes:[],balls:[],spikes:[],t:0,m:0,x:180,tx:180,dir:0,wx:180,wiz:false,pk:null,boost:false,item:null,goal:0,goalEnd:0,shot:0,done:{},msg:'',msgT:0,cast:0,next:1,nb:.6,big:2,snow:1.5,fire:2.5,magic:2})}
 function preview(){if(G.on)return;reset();paint();quota()}
 function endGame(why){if(!G.on)return;G.on=false;cancelAnimationFrame(G.raf);const M=MODES[G.mode],m=Math.floor(G.m);G.msgT=0;
- if(why==='win'){put({...me,pts:(me.pts||0)+M.pts});report('ชนะเกมหลบนักเตะ ('+M.name+')','\nได้รับ: '+M.pts.toLocaleString()+' แต้ม\nแต้มสะสม: '+me.pts.toLocaleString());popup('🏆','ชนะแล้ว!!','ได้ '+M.pts.toLocaleString()+' แต้ม · สะสม '+me.pts.toLocaleString(),'#22c55e');confetti(['🏆','⚽','⭐'])}
+ if(why==='win'){const c=Math.max(0,Math.min(HARD_COINS,GAME_CAP-gameToday()));
+  if(c){put({...me,c:me.c+c,gd:{d:dayKey(),c:gameToday()+c},h:addH('ชนะอาร์เคด',c)});report('ชนะเกมหลบนักเตะ','\nได้รับ: '+c.toLocaleString()+' คอยน์');popup('🏆','สุดยอด!! ชนะแล้ว','ได้ '+c.toLocaleString()+' คอยน์ ('+baht(c)+' บาท) เข้ากระเป๋าแล้ว','#22c55e');confetti(['🏆','🪙','⭐'])}
+  else{report('ชนะเกมหลบนักเตะ','\nครบเพดานอาร์เคดวันนี้แล้ว ไม่ได้คอยน์เพิ่ม');popup('🏆','ชนะแล้ว!!','วันนี้รับจากอาร์เคดครบ '+fmt(GAME_CAP)+' คอยน์แล้วน้า','#60a5fa')}}
  else if(why==='hit')popup('💥','โดนแล้ว!','ไปได้ '+m+' / '+M.win+' เมตร ลองใหม่นะ','#fb7185');
  paint();quota()}
 $('gs').onclick=()=>{if(needName()||ended())return;reset();G.on=true;quota();G.last=performance.now();G.raf=requestAnimationFrame(loop);$('gc').scrollIntoView({block:'center',behavior:'smooth'})};
@@ -763,7 +802,7 @@ $('ok').onclick=()=>$('ov').hidden=true;
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(b.dataset.p));
 render();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)me={n:String(v.n??''),c:Number(v.c)||0,used:Array.isArray(v.used)?v.used:[],w:Array.isArray(v.w)?v.w:[],id:typeof v.id==='string'?v.id:undefined,h:Array.isArray(v.h)?v.h:[],ci:v.ci,gd:v.gd,pts:Number(v.pts)||0}}catch(e){}
-ready=true;$('nm').value=me.n;$('status').textContent='';render();tick();if(readQ().length)flush();addEventListener('online',flush);$('status').onclick=flush;
+ready=true;season();$('nm').value=me.n;$('status').textContent='';render();tick();if(readQ().length)flush();addEventListener('online',flush);$('status').onclick=flush;
 </script>
 </body>
 </html>
